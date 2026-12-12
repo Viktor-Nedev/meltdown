@@ -128,6 +128,7 @@
 @media (max-width: 700px) {
   .mascot { right: -18px; bottom: 34px; width: 70px; z-index: -1; }
   .mini { font-size: .72rem; padding-inline: .2rem; }
+  .title__foot-more { display: none; }
 }
 @media (max-height: 700px) {
   .title { align-items: start; }
