@@ -113,8 +113,7 @@
 
 .title__tools { position: fixed; top: max(.7rem, env(safe-area-inset-top)); right: .8rem; z-index: 2; display: flex; gap: .35rem; }
 .title__tools .icon-btn { width: 38px; height: 38px; border-radius: 11px; background: var(--panel); backdrop-filter: blur(6px); }
-[data-theme="day"] .title__foot { text-shadow: 0 1px 2px rgba(240, 250, 255, .9), 0 0 12px rgba(240, 250, 255, .9); }
-.title__foot { position: fixed; left: 0; right: 0; bottom: max(.8rem, env(safe-area-inset-bottom)); text-align: center; font-size: .8rem; color: var(--text); text-shadow: 0 1px 2px rgba(4, 10, 30, .9), 0 0 12px rgba(4, 10, 30, .8); }
+.title__foot { position: fixed; left: 50%; translate: -50% 0; bottom: max(.7rem, env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - 1.5rem); padding: .3rem .8rem; border-radius: 99px; background: var(--panel); backdrop-filter: blur(6px); text-align: center; font-size: .8rem; color: var(--text); }
 
 .mascot {
   position: fixed; right: clamp(-10px, 3vw, 60px); bottom: clamp(10px, 6vh, 60px); margin: 0;
