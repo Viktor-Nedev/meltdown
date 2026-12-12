@@ -88,9 +88,10 @@
 .stage::before { /* optional frost texture (art.json → frost-texture); invisible until the image exists */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
   background: var(--art-frost-texture, none) center / 380px repeat;
-  opacity: .2; mix-blend-mode: screen;
+  opacity: .07; mix-blend-mode: screen;
+  mask-image: radial-gradient(120% 90% at 50% 0%, transparent 35%, #000 100%);
 }
-[data-theme="day"] .stage::before { opacity: .08; mix-blend-mode: normal; }
+[data-theme="day"] .stage::before { opacity: .05; mix-blend-mode: normal; }
 .stage::after { /* heat flash on a miss */
   content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   background: radial-gradient(80% 60% at 50% 30%, rgba(255, 91, 61, .7), transparent 70%);
