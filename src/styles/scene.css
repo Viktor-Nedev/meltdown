@@ -1,0 +1,97 @@
+/* ==========================================================
+   SCENE — the glacier cave. Layers: sky, stars, aurora, sun, far mountains, ice cliffs,
+   snow, near drifts, fog, ceiling icicles, warm overlay, dim overlay.
+   ========================================================== */
+.scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+.scene__sky {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 100%);
+}
+.scene__sky::after { /* warm sky that fades in with heat */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--warm-top) 0%, #a8414f 45%, var(--warm-low) 100%);
+  opacity: calc(var(--heat) * .78);
+}
+.scene__sky .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.art { opacity: 0; }
+.has-art > .art { opacity: 1; }
+.has-art > .fallback { display: none; }
+
+.layer { position: absolute; left: -6%; right: -6%; bottom: 0; will-change: transform; }
+.layer > svg, .layer > .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.layer--far { height: 74vh; opacity: .9; filter: saturate(calc(1 - var(--heat) * .3)); }
+.layer--mid { height: 58vh; }
+.layer--near { height: 34vh; }
+.layer--ceiling { top: 0; bottom: auto; height: 24vh; }
+.layer--ceiling > svg, .layer--ceiling > .art { object-position: 50% 0%; }
+.layer--ceiling > .art { bottom: auto; height: auto; } /* the generated strip keeps its own proportions */
+.scene__sky.has-art ~ .scene__aurora { opacity: calc(.4 - var(--heat)); } /* the painted sky has its own aurora */
+
+/* stars */
+.scene__stars { position: absolute; inset: 0 0 40% 0; opacity: calc(1 - var(--heat) * 1.4); }
+.scene__stars i {
+  position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+  border-radius: 50%; background: #fff; box-shadow: 0 0 6px #bfe9ff;
+  animation: twinkle var(--dur) var(--delay) infinite ease-in-out;
+}
+
+/* aurora: three soft ribbons breathing */
+.scene__aurora { position: absolute; inset: -10% -10% 45% -10%; opacity: calc(.85 - var(--heat) * 1.1); mix-blend-mode: screen; filter: blur(28px); }
+.scene__aurora i {
+  position: absolute; left: 0; right: 0; height: 32%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, var(--aurora) 25%, #3fd7ff 50%, var(--violet) 75%, transparent);
+  opacity: .45;
+  animation: aurora 14s ease-in-out infinite alternate;
+}
+.scene__aurora i:nth-child(1) { top: 12%; rotate: -6deg; }
+.scene__aurora i:nth-child(2) { top: 30%; rotate: 4deg; animation-duration: 18s; animation-delay: -6s; opacity: .32; }
+.scene__aurora i:nth-child(3) { top: 46%; rotate: -2deg; animation-duration: 22s; animation-delay: -11s; opacity: .22; background: linear-gradient(90deg, transparent, var(--violet), var(--aurora), transparent); }
+
+/* the sun climbs into the cave mouth with the heat */
+.scene__sun {
+  position: absolute; left: 50%; top: 64%;
+  width: min(46vw, 420px); aspect-ratio: 1;
+  translate: -50% calc((1 - var(--heat)) * 34vh);
+  opacity: calc(.15 + var(--heat) * .95);
+}
+.scene__sun i {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0 18%, #ffc86b 30%, rgba(255, 140, 60, .55) 48%, transparent 70%);
+  animation: sun-breathe 6s ease-in-out infinite;
+}
+
+/* snow */
+.scene__snow { position: absolute; inset: 0; }
+.scene__snow i {
+  position: absolute; top: -4%; left: var(--x); width: var(--s); height: var(--s);
+  border-radius: 50%; background: #fff; opacity: calc(var(--o) * (1 - var(--heat) * .9));
+  animation: snow var(--dur) var(--delay) infinite linear;
+}
+.scene__snow--back { filter: blur(1px); }
+.scene__snow--front i { filter: blur(.5px); }
+
+/* fog bands over the snow */
+.scene__fog { position: absolute; left: -20%; right: -20%; bottom: 12vh; height: 22vh; }
+.scene__fog i {
+  position: absolute; inset: 0;
+  background: radial-gradient(50% 60% at 30% 60%, rgba(214, 240, 255, .28), transparent 70%), radial-gradient(40% 50% at 75% 50%, rgba(214, 240, 255, .2), transparent 70%);
+  animation: fog 26s ease-in-out infinite alternate;
+}
+.scene__fog i:nth-child(2) { animation-duration: 34s; animation-delay: -12s; opacity: .7; }
+
+.scene__warm {
+  position: absolute; inset: 0;
+  background: radial-gradient(70% 55% at 50% 80%, rgba(255, 150, 60, .55), transparent 70%);
+  opacity: calc(var(--heat) * .9);
+  mix-blend-mode: soft-light;
+}
+.scene__dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 10, 28, .55), rgba(4, 10, 28, .2) 40%, rgba(4, 10, 28, .5)); opacity: 0; transition: opacity 1s var(--ease-out); }
+.is-playing .scene__dim { opacity: 1; }
+
+[data-theme="day"] .scene__stars, [data-theme="day"] .scene__aurora { display: none; }
+[data-theme="day"] .layer { filter: brightness(1.28) saturate(.85); }
+[data-theme="day"] .layer--ceiling { filter: brightness(1.6) saturate(.7); }
+[data-theme="day"] .scene__dim { background: linear-gradient(180deg, rgba(230, 246, 255, .5), rgba(230, 246, 255, .15) 40%, rgba(230, 246, 255, .45)); }

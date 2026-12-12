@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Meltdown — the daily word that melts</title>
+  <meta name="description" content="A daily word game. Melt one letter at a time — what's left must still be a word. Three icicles a day, from Frosty Monday to Meltdown Sunday." />
+  <meta name="theme-color" content="#0c1a38" />
+  <meta property="og:title" content="Meltdown — the daily word that melts" />
+  <meta property="og:description" content="Melt one letter at a time. What's left must still be a word. Three new icicles every day." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/data/puzzles.json" as="fetch" crossorigin />
+  <link rel="preload" href="/data/words.txt" as="fetch" crossorigin />
+</head>
+<body class="is-loading">
+  <a class="skip" href="#board">Skip to the game</a>
+
+  <!-- ============ PRELOADER: a thermometer fills while the words freeze ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__thermo"><i class="preloader__mercury"></i><i class="preloader__bulb"></i></div>
+    <p class="preloader__count"><span data-count>0</span>°</p>
+    <p class="preloader__hint">Freezing today's words…</p>
+  </div>
+
+  <!-- ============ SCENE: the glacier cave, always behind everything ============ -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__sky"><img class="art" data-art="scene/sky.webp" alt="" /></div>
+    <div class="scene__stars" data-stars="70"></div>
+    <div class="scene__aurora"><i></i><i></i><i></i></div>
+    <div class="scene__sun"><i></i></div>
+    <div class="layer layer--far" data-depth="0.15"><svg class="fallback" data-ridge="far"></svg><img class="art" data-art="scene/glacier-far.webp" alt="" /></div>
+    <div class="layer layer--mid" data-depth="0.3"><svg class="fallback" data-ridge="mid"></svg><img class="art" data-art="scene/ice-cliffs.webp" alt="" /></div>
+    <div class="scene__snow scene__snow--back" data-snow="40"></div>
+    <div class="layer layer--near" data-depth="0.55"><svg class="fallback" data-ridge="near"></svg><img class="art" data-art="scene/snow-ground.webp" alt="" /></div>
+    <div class="scene__fog"><i></i><i></i></div>
+    <div class="layer layer--ceiling" data-depth="0.8"><svg class="fallback" data-ridge="ceiling"></svg><img class="art" data-art="props/ceiling-icicles.webp" alt="" /></div>
+    <div class="scene__snow scene__snow--front" data-snow="22"></div>
+    <div class="scene__warm"></div>
+    <div class="scene__dim"></div>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <section class="title" id="title" aria-labelledby="logo">
+    <div class="title__tools">
+      <button class="icon-btn" data-action="sound" aria-label="Sound on" aria-pressed="true" title="Sound">
+        <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /></svg>
+      </button>
+      <button class="icon-btn" data-action="theme" aria-label="Switch to day theme" title="Day / night">
+        <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+      </button>
+    </div>
+    <div class="title__inner">
+      <div class="logo-wrap">
+        <div class="logo-ledge" aria-hidden="true"></div>
+        <h1 class="logo" id="logo" aria-label="Meltdown"></h1>
+      </div>
+      <p class="title__tag" data-reveal>The daily word game where the word melts.</p>
+
+      <div class="daycard" data-reveal>
+        <div class="daycard__head">
+          <p class="eyebrow" data-day-label>#1</p>
+          <p class="forecast" data-forecast></p>
+        </div>
+        <ul class="daycard__icicles" data-day-icicles></ul>
+        <button class="btn btn--sun btn--xl" data-action="play" data-magnetic><span data-play-label>Play today's melt</span></button>
+        <div class="daycard__links">
+          <button class="link" data-action="howto">How to play</button>
+          <span aria-hidden="true">·</span>
+          <button class="link" data-action="archive">Archive</button>
+          <span aria-hidden="true">·</span>
+          <button class="link" data-action="stats">Stats</button>
+        </div>
+        <p class="daycard__meta"><span data-streak></span><span>Next freeze in <time data-countdown>--:--:--</time></span></p>
+      </div>
+    </div>
+
+    <figure class="mascot" aria-hidden="true">
+      <svg class="fallback" viewBox="0 0 200 300" data-mascot></svg>
+      <img class="art" data-art="props/mascot-mel.webp" alt="" />
+    </figure>
+
+    <footer class="title__foot">Made for <a href="https://meltdown-hacks.devpost.com/" target="_blank" rel="noopener">Meltdown Hacks 2026</a> · a new melt every midnight</footer>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <main class="game" id="board" hidden>
+    <header class="bar">
+      <button class="bar__logo" data-action="title" aria-label="Back to the title screen">
+        <span aria-hidden="true">MELT</span><span aria-hidden="true">DOWN</span>
+      </button>
+      <p class="bar__day"><span data-day-short>#1</span><span class="bar__forecast" data-forecast-short></span></p>
+      <div class="bar__tools">
+        <button class="icon-btn" data-action="howto" aria-label="How to play" title="How to play (?)">?</button>
+        <button class="icon-btn" data-action="stats" aria-label="Statistics" title="Statistics">
+          <svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2" /></svg>
+        </button>
+        <button class="icon-btn" data-action="archive" aria-label="Archive of past days" title="Archive">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+        </button>
+        <button class="icon-btn" data-action="sound" aria-label="Sound on" aria-pressed="true" title="Sound">
+          <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /></svg>
+        </button>
+        <button class="icon-btn" data-action="theme" aria-label="Switch to day theme" title="Day / night">
+          <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <p class="archive-banner" data-archive-banner hidden></p>
+
+    <nav class="tabs" role="tablist" aria-label="Today's icicles" data-tabs></nav>
+
+    <section class="stage" aria-label="Icicle">
+      <div class="thermo" data-thermo role="meter" aria-label="Heat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="thermo__tube"><i class="thermo__mercury"></i><div class="thermo__ticks"><i></i><i></i><i></i><i></i></div></div>
+        <i class="thermo__bulb"></i>
+        <p class="thermo__value"><span data-heat>0</span>°</p>
+      </div>
+
+      <div class="gauge" data-gauge aria-hidden="true"></div>
+
+      <div class="ice">
+        <div class="ledge" aria-hidden="true">
+          <svg class="ledge__crack" viewBox="0 0 400 40" preserveAspectRatio="none"><path pathLength="1" d="M0 22 L40 18 L62 26 L95 15 L120 24 L160 12 L190 25 L230 16 L262 27 L300 14 L330 22 L370 17 L400 24" /></svg>
+        </div>
+        <div class="icicle" data-icicle role="group" aria-label="Letters"></div>
+        <p class="preview" data-preview aria-live="polite"></p>
+      </div>
+
+      <div class="puddle" data-puddle>
+        <div class="puddle__water">
+          <div class="puddle__ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+          <ul class="puddle__drops" data-drops aria-label="The puddle"></ul>
+        </div>
+        <p class="puddle__score"><span class="puddle__label">Puddle</span><b data-score>0</b><span class="puddle__unit">pts</span></p>
+      </div>
+
+      <section class="result" data-result hidden aria-live="polite"></section>
+    </section>
+
+    <div class="controls" data-controls>
+      <button class="ctrl ctrl--crack" data-action="crack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 9 10l5 2-6 10M5 7l3 1M17 15l3 1" /></svg>
+        <span>Crack<small>+30°</small></span>
+      </button>
+      <button class="ctrl ctrl--main" data-action="commit" disabled><span data-main-label>Pick a letter</span></button>
+      <button class="ctrl ctrl--freeze" data-action="freeze">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3" /></svg>
+        <span>Refreeze<small data-freeze-left>1 left</small></span>
+      </button>
+    </div>
+
+    <div class="toast" data-toast role="status" aria-live="assertive"></div>
+  </main>
+
+  <!-- ============ DIALOGS ============ -->
+  <dialog class="sheet" id="dlg-howto" aria-labelledby="howto-title">
+    <div class="sheet__inner">
+      <button class="sheet__close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">How to play</p>
+      <h2 class="sheet__title" id="howto-title">Melt the word.<br />Keep it a word.</h2>
+      <div class="demo" data-demo aria-hidden="true">
+        <div class="demo__icicle" data-demo-icicle></div>
+        <ul class="demo__puddle" data-demo-puddle></ul>
+      </div>
+      <ol class="rules">
+        <li><b>Tap a letter to melt it.</b> What's left must still be a word — the other letters never move.</li>
+        <li><b>Every drop is points.</b> Letter value × icicle length. Rare letters (<span class="rare">K V J X Q Z</span>) are worth more: melt them while the icicle is long.</li>
+        <li><b>Reach the core.</b> The <span class="gauge-chip">core</span> is the fewest letters the icicle can melt to. Get there for a <b>full melt</b> bonus.</li>
+        <li><b>Misses heat things up.</b> A non-word costs <span class="hot">+20°</span>. At <span class="hot">100°</span> the icicle collapses.</li>
+        <li><b>Refreeze, once per icicle.</b> Take a drop back out of the puddle (its points go with it) and freeze it anywhere in the word.</li>
+        <li><b>Stuck? Crack the ice</b> (<span class="hot">+30°</span>) to see which letters can melt.</li>
+      </ol>
+      <p class="sheet__note">Three new icicles every midnight: Frosty Monday is gentle, <b>Meltdown Sunday</b> is not.</p>
+      <button class="btn btn--sun" data-close>Let it melt</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-stats" aria-labelledby="stats-title">
+    <div class="sheet__inner">
+      <button class="sheet__close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">Ice core sample</p>
+      <h2 class="sheet__title" id="stats-title">Your statistics</h2>
+      <div class="stats" data-stats></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-archive" aria-labelledby="archive-title">
+    <div class="sheet__inner">
+      <button class="sheet__close" data-close aria-label="Close">×</button>
+      <p class="eyebrow">The frozen calendar</p>
+      <h2 class="sheet__title" id="archive-title">Archive</h2>
+      <p class="sheet__note">Play any past day. Archive games don't count toward your streak.</p>
+      <div class="archive" data-archive></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet sheet--wide" id="dlg-tree" aria-labelledby="tree-title">
+    <div class="sheet__inner">
+      <button class="sheet__close" data-close aria-label="Close">×</button>
+      <p class="eyebrow" data-tree-eyebrow>The melt tree</p>
+      <h2 class="sheet__title" id="tree-title" data-tree-title>Every way down</h2>
+      <p class="tree-legend"><span class="lg lg--you">your route</span><span class="lg lg--best">best score</span><span class="lg lg--core">reaches the core</span><span class="lg lg--dead">dead end</span></p>
+      <div class="tree" data-tree></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-day" aria-labelledby="day-title">
+    <div class="sheet__inner">
+      <button class="sheet__close" data-close aria-label="Close">×</button>
+      <p class="eyebrow" data-summary-eyebrow>Day complete</p>
+      <h2 class="sheet__title" id="day-title" data-summary-title>All three melted</h2>
+      <div class="summary" data-summary></div>
+    </div>
+  </dialog>
+
+  <div class="grain" aria-hidden="true"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
