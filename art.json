@@ -248,6 +248,56 @@
       "max": 512,
       "prompt": "App icon: a single chunky faceted ice cube with a short icicle and one water drop hanging from it, glowing softly, centered on a deep navy #0C1A38 to glacier blue #1F4479 rounded-square background with a faint aurora mint #5CF5C0 glow, bold and readable at small sizes, no letters.",
       "used_in": "browser tab and phone home-screen icon"
+    },
+    {
+      "id": "ui-icons",
+      "kind": "cutout",
+      "out": "icons",
+      "aspect": "2:1",
+      "max": 160,
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "icon-sound-on",
+        "icon-sound-off",
+        "icon-moon",
+        "icon-sun",
+        "icon-help",
+        "icon-stats",
+        "icon-calendar",
+        "icon-close"
+      ],
+      "prompt": "A matching set of eight chunky game UI icons carved from glossy faceted glacier ice in pale frost #D9F3FF and ice blue #8FDCFF with soft white highlights, bold simple silhouettes that stay readable at 24 pixels, no tiles or circles behind them. In this exact order, top row left to right: 1) a speaker with two curved sound waves, 2) the same speaker with no waves and a tiny snowflake beside it (sound off), 3) a crescent moon, 4) a sun with short rays and a warm amber #FFB547 core; bottom row left to right: 5) a small open book, 6) a bar chart made of three ice pillars of rising height, 7) a little desk calendar with a blank grid and two rings on top, 8) an X made of two crossed icicles.",
+      "used_in": "sprite sheet → sound on/off, night/day, how to play, stats, archive and close buttons"
+    },
+    {
+      "id": "icicles",
+      "kind": "cutout",
+      "out": "props",
+      "aspect": "16:9",
+      "max": 300,
+      "grid": [
+        3,
+        1
+      ],
+      "cells": [
+        "icicle-small",
+        "icicle-medium",
+        "icicle-large"
+      ],
+      "prompt": "Three single faceted ice icicles hanging straight down, each with a small cap of white snow on top, clear pale blue ice #8FDCFF with frosty white highlights. Left to right: 1) a short stubby icicle, 2) a medium icicle about one and a half times taller, 3) a long icicle about twice as tall as the first. All three are front view, perfectly vertical, the same width at the top and the same style, their tops aligned on one line.",
+      "used_in": "sprite sheet → the Small / Medium / Large boxes on the title card"
+    },
+    {
+      "id": "btn-snowcap",
+      "kind": "cutout",
+      "out": "props",
+      "aspect": "21:9",
+      "max": 1200,
+      "prompt": "A long thin pile of fresh white snow seen from the front, like snow resting on top of a rounded pill-shaped button: soft rounded lumps along the top, a flat bottom edge, with two or three tiny icicles hanging from the bottom edge, faceted low-poly snow, white #F3FAFF with pale blue #D9F3FF shading. It spans almost the full width of the image as one thin band.",
+      "used_in": "snow resting on top of the orange Play button"
     }
   ]
 }
