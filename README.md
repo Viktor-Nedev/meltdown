@@ -69,7 +69,7 @@ npm run puzzles:check  # validate the shipped data
 ## Art
 
 The game is complete with the drawn SVG scene. Painted art is an optional upgrade:
-`art.json` → `docs/image-prompts.md` lists 7 prompts. Save each generated image as `art-raw/<name>.png`
+`art.json` → `docs/image-prompts.md` lists 28 prompts (the first 7 are installed). Save each generated image as `art-raw/<name>.png`
 and run `npm run art:install` (needs `pip install pillow numpy`). It cuts out the background and
 installs the image, and the game uses it automatically. `npm run art:status` shows what is missing.
 
