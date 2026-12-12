@@ -15,8 +15,8 @@ import { runPreloader } from './modules/preloader.js';
 import { decodeWords, Lexicon } from './game/engine.js';
 import { Calendar } from './game/daily.js';
 import * as store from './game/store.js';
-import { drawFallbacks, drawMascot, initParticles, initPointerParallax, setHeat } from './ui/scene.js';
-import { buildLogo, fillDayCard, startCountdown, introTitle, initMagnetic, toGame, toTitle } from './ui/title.js';
+import { drawFallbacks, drawMascot, initParticles, setHeat } from './ui/scene.js';
+import { buildLogo, fillDayCard, startCountdown, introTitle, toGame, toTitle } from './ui/title.js';
 import { Board } from './ui/board.js';
 import { initDialogs, openHowTo, openStats, openArchive, openTree, openSummary } from './ui/dialogs.js';
 import { sfx } from './ui/audio.js';
@@ -74,8 +74,6 @@ runPreloader(ready, { reduced }).then(async () => {
 
   fillDayCard(game);
   startCountdown(() => fillDayCard(game));
-  initPointerParallax();
-  initMagnetic();
   introTitle();
 
   // deep links: ?day=12 opens an archive day, #play jumps straight into today's game

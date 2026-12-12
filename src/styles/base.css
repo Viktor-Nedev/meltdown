@@ -57,7 +57,7 @@ button:disabled { cursor: default; }
   box-shadow: 0 4px 0 var(--edge), 0 14px 30px -12px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255, 255, 255, .45);
   transition: translate .35s var(--ease-spring), rotate .35s var(--ease-spring), box-shadow .2s, filter .2s;
 }
-.btn:hover { translate: 0 -2px; rotate: -1.2deg; filter: brightness(1.05); }
+.btn:hover { filter: brightness(1.08); }
 .btn:active { translate: 0 3px; box-shadow: 0 1px 0 var(--edge); }
 .btn--ice { --bg: linear-gradient(180deg, #e6f7ff, #9fdcff); --edge: #3f86c2; --fg: var(--ink); }
 .btn--xl { font-size: clamp(1.15rem, 2.4vw, 1.4rem); padding: .95em 2.1em; }
@@ -79,7 +79,7 @@ button:disabled { cursor: default; }
   font-family: var(--font-display); font-size: 1.1rem;
   transition: background-color .2s, translate .3s var(--ease-spring);
 }
-.icon-btn:hover { background: color-mix(in srgb, var(--ice) 22%, transparent); translate: 0 -2px; }
+.icon-btn:hover { background: color-mix(in srgb, var(--ice) 22%, transparent); }
 .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .icon-btn.is-off .wave { opacity: 0; }
 .icon-btn.is-off svg { opacity: .55; }

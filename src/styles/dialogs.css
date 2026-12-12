@@ -108,7 +108,7 @@
   background: var(--chip);
   transition: translate .3s var(--ease-spring), background-color .2s;
 }
-.cal__day:hover { translate: 0 -2px; background: color-mix(in srgb, var(--ice) 20%, transparent); }
+.cal__day:hover { background: color-mix(in srgb, var(--ice) 20%, transparent); }
 .cal__day span { font-family: var(--font-display); font-size: 1rem; line-height: 1; }
 .cal__day small { font-family: var(--font-mono); font-size: .52rem; color: var(--muted); }
 .cal__day em { display: flex; gap: 2px; }

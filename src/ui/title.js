@@ -65,20 +65,6 @@ export function introTitle() {
   return tl;
 }
 
-export function initMagnetic() {
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  document.querySelectorAll('[data-magnetic]').forEach((el) => {
-    const x = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, .4)' });
-    const y = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, .4)' });
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      x((e.clientX - r.left - r.width / 2) * 0.3);
-      y((e.clientY - r.top - r.height / 2) * 0.3);
-    });
-    el.addEventListener('pointerleave', () => { x(0); y(0); });
-  });
-}
-
 /** Title -> game: the logo tiles melt into drops, the camera sinks toward the ledge. */
 export function toGame(showGame) {
   const title = $('#title');

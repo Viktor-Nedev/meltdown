@@ -166,20 +166,3 @@ export function setHeat(h, { animate = true } = {}) {
   const cur = { v: parseFloat(getComputedStyle(root).getPropertyValue('--heat')) || 0 };
   gsap.to(cur, { v, duration: 1.2, ease: 'power2.out', onUpdate: () => root.style.setProperty('--heat', cur.v.toFixed(3)) });
 }
-
-export function initPointerParallax() {
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const layers = [...document.querySelectorAll('.scene [data-depth]')].map((el) => ({
-    x: gsap.quickTo(el, 'x', { duration: 1.2, ease: 'power3.out' }),
-    y: gsap.quickTo(el, 'y', { duration: 1.2, ease: 'power3.out' }),
-    d: +el.dataset.depth,
-  }));
-  const sky = gsap.quickTo('.scene__aurora', 'x', { duration: 2, ease: 'power3.out' });
-  window.addEventListener('pointermove', (e) => {
-    const nx = e.clientX / innerWidth - 0.5;
-    const ny = e.clientY / innerHeight - 0.5;
-    const calm = document.body.classList.contains('is-playing') ? 0.35 : 1;
-    layers.forEach((l) => { l.x(-nx * l.d * 60 * calm); l.y(-ny * l.d * 22 * calm); });
-    sky(nx * 30 * calm);
-  });
-}
