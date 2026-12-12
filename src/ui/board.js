@@ -92,7 +92,7 @@ export class Board {
       const badge = { won: '✓', melted: '🔥', done: '•', playing: '…', new: '' }[state];
       return `<button class="tab tab--${i}" role="tab" data-tab="${i}" aria-selected="${i === this.active}" data-state="${state}"
         aria-label="${SIZE_NAMES[i]} icicle, ${ice.start.length} letters${state === 'won' ? ', full melt' : ice.done ? ', finished' : ''}">
-        <svg class="tab__ice" viewBox="0 0 40 46" aria-hidden="true"><path d="M2 4h36l-5 8-3 14-4-9-3 24-4-20-3 9-3-16-3 7-4-9z"/></svg>
+        ${artImg(`props/icicle-${['small', 'medium', 'large'][i]}.webp`, 'tab__ice tab__ice--art') || '<svg class="tab__ice" viewBox="0 0 40 46" aria-hidden="true"><path d="M2 4h36l-5 8-3 14-4-9-3 24-4-20-3 9-3-16-3 7-4-9z"/></svg>'}
         <span class="tab__name">${SIZE_NAMES[i]}</span>
         <span class="tab__meta">${ice.start.length} letters${ice.done || ice.melts ? ` · ${ice.score} pts` : ''}</span>
         ${badge ? `<span class="tab__badge">${badge}</span>` : ''}
