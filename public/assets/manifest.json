@@ -1,1 +1,11 @@
-{ "files": [] }
+{
+  "files": [
+    "props/ceiling-icicles.webp",
+    "props/mascot-mel.webp",
+    "scene/glacier-far.webp",
+    "scene/ice-cliffs.webp",
+    "scene/sky.webp",
+    "scene/snow-ground.webp",
+    "textures/frost-texture.webp"
+  ]
+}
