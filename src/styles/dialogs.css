@@ -196,7 +196,8 @@
 body.has-dialog .game, body.has-dialog .title { filter: blur(1px); }
 
 /* optional header illustration (art.json); hidden until the image is installed */
-.sheet__art { display: none; margin: -.4rem auto -.2rem; width: clamp(96px, 26vw, 140px); }
+.sheet__art { display: none; margin: -.6rem auto -.1rem; height: clamp(92px, 16vh, 128px); }
 .sheet__art.has-art { display: block; }
-.sheet__art .art { width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(3, 10, 30, .45)); }
+.sheet__art .art { display: block; height: 100%; width: auto; max-width: 180px; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(3, 10, 30, .45)); }
 .summary__mel { display: block; width: 56px; height: auto; margin: 0 auto; }
+.stat__trophy { display: inline-block; width: 1.25em; height: auto; vertical-align: -.3em; }

@@ -5,6 +5,7 @@ import * as store from '../game/store.js';
 import { shareText, share } from '../game/share.js';
 import { renderTree } from './tree.js';
 import { sfx } from './audio.js';
+import { artImg } from '../modules/art.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -146,7 +147,7 @@ export function openStats({ lex, puzzles, cal }) {
       <p><b>${best}</b><span>best streak</span></p>
       <p><b>${all.length ? Math.round((wins / all.length) * 100) : 0}%</b><span>full melts</span></p>
       <p><b>${points}</b><span>total points</span></p>
-      <p><b>${perfect}</b><span>perfect 🏆</span></p>
+      <p><b>${perfect}</b><span>perfect ${artImg('props/trophy.webp', 'stat__trophy') || '🏆'}</span></p>
     </div>
     <h3 class="stats__h">How deep you melt <small>letters left above the core · ${all.length} icicles</small></h3>
     <ul class="histo">${buckets.map((b) => `<li class="${b.today ? 'is-today' : ''}"><span>${b.label}</span><i style="--w:${b.count / top}"><b>${b.count}</b></i></li>`).join('')}</ul>
