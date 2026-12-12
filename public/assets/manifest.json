@@ -1,11 +1,31 @@
 {
   "files": [
+    "icons/app-icon.webp",
+    "icons/forecast-chilly.webp",
+    "icons/forecast-crisp.webp",
+    "icons/forecast-frosty.webp",
+    "icons/forecast-hot.webp",
+    "icons/forecast-meltdown.webp",
+    "icons/forecast-mild.webp",
+    "icons/forecast-warm.webp",
     "props/ceiling-icicles.webp",
+    "props/ice-calendar.webp",
+    "props/ledge.webp",
     "props/mascot-mel.webp",
+    "props/mel-happy.webp",
+    "props/mel-melted.webp",
+    "props/mel-reading.webp",
+    "props/mel-sleeping.webp",
+    "props/mel-thinking.webp",
+    "props/mel-worried.webp",
+    "props/puddle.webp",
+    "props/trophy.webp",
     "scene/glacier-far.webp",
     "scene/ice-cliffs.webp",
+    "scene/sky-warm.webp",
     "scene/sky.webp",
     "scene/snow-ground.webp",
-    "textures/frost-texture.webp"
+    "textures/frost-texture.webp",
+    "textures/ice-tile.webp"
   ]
 }
