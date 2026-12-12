@@ -27,7 +27,9 @@ export function fillDayCard({ cal, puzzles, lex }) {
     const status = !s ? 'new' : s.status === 'playing' ? 'playing' : s.status;
     const label = { new: `${p.w.length} letters`, playing: 'in progress', won: 'full melt ✓', melted: 'meltdown 🔥', stuck: 'frozen', stopped: 'stopped' }[status];
     const score = s && s.status !== 'playing' ? (s.puddle.reduce((a, d) => a + d.points, 0) + (s.status === 'won' ? lex.bonus(p.w) : 0)) : null;
-    return `<li class="mini mini--${i} is-${status}"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M2 4h36l-5 8-3 14-4-9-3 24-4-20-3 9-3-16-3 7-4-9z"/></svg>
+    const icicle = artImg(`props/icicle-${['small', 'medium', 'large'][i]}.webp`, 'mini__art')
+      || '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M2 4h36l-5 8-3 14-4-9-3 24-4-20-3 9-3-16-3 7-4-9z"/></svg>';
+    return `<li class="mini mini--${i} is-${status}">${icicle}
       <b>${SIZE_NAMES[i]}</b><span>${label}</span>${score !== null ? `<em>${score} pts</em>` : ''}</li>`;
   }).join('');
   const done = day.ice.filter((s) => s && s.status !== 'playing').length;

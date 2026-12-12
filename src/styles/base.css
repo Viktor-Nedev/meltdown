@@ -115,3 +115,17 @@ button:disabled { cursor: default; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .grain { animation: none; }
 }
+
+/* ---------- painted icons (art.json sprite sheets) ---------- */
+.icon-art { display: none; width: 26px; height: 26px; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 8, 30, .35)); }
+.has-art > .icon-art { display: block; }
+.has-art > svg, .has-art > .glyph { display: none; }
+.has-art > .is-off-art, .is-off.has-art > .is-on-art { display: none; }
+.is-off.has-art > .is-off-art { display: block; }
+.has-art > .day-art, [data-theme="day"] .has-art > .night-art { display: none; }
+[data-theme="day"] .has-art > .day-art { display: block; }
+.sheet__close .icon-art { width: 22px; height: 22px; }
+
+.btn { position: relative; }
+.btn__cap { position: absolute; left: 4%; right: 4%; width: 92%; top: -14px; height: 28px; object-fit: fill; pointer-events: none; display: none; }
+.has-art > .btn__cap { display: block; }

@@ -160,3 +160,10 @@
   border-color: rgba(31, 68, 121, .2);
 }
 [data-theme="day"] .title__tag { background: rgba(255, 255, 255, .78); color: #0f2c5a; text-shadow: none; border-color: rgba(31, 68, 121, .18); }
+
+/* painted icicles in the day card; the state tints them like the drawn ones */
+.mini__art { height: 34px; width: auto; filter: drop-shadow(0 3px 4px rgba(0, 8, 30, .4)); }
+.mini--0 .mini__art { height: 28px; } .mini--2 .mini__art { height: 40px; }
+.mini.is-melted .mini__art { filter: sepia(1) saturate(5) hue-rotate(-28deg) brightness(.95) drop-shadow(0 3px 4px rgba(0, 8, 30, .4)); }
+.mini.is-playing .mini__art { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05) drop-shadow(0 3px 4px rgba(0, 8, 30, .4)); }
+.mini.is-won .mini__art { filter: hue-rotate(-45deg) saturate(1.6) drop-shadow(0 0 6px rgba(92, 245, 192, .5)); }
