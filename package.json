@@ -1,0 +1,27 @@
+{
+  "name": "meltdown",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node tests/engine.test.mjs",
+    "puzzles": "python tools/generate.py --report",
+    "puzzles:check": "python tools/generate.py --validate",
+    "art:prompts": "python tools/art.py prompts art.json",
+    "art:install": "python tools/art.py install art.json",
+    "art:status": "python tools/art.py status art.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "@fontsource/titan-one": "^5.3.1",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2",
+    "wordlist-english": "^1.2.1"
+  }
+}
