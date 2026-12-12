@@ -1,6 +1,6 @@
 /* ==========================================================
-   SCENE — the glacier cave. Layers: sky, stars, aurora, sun, far mountains, ice cliffs,
-   snow, near drifts, fog, ceiling icicles, warm overlay, dim overlay.
+   SCENE — one painted cave sky behind everything, with falling snow, a warm overlay that
+   rises with the heat, and a dim overlay.
    ========================================================== */
 .scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 
@@ -25,15 +25,6 @@
 .has-art > .art { opacity: 1; }
 .has-art > .fallback { display: none; }
 
-.layer { position: absolute; left: -6%; right: -6%; bottom: 0; will-change: transform; }
-.layer > svg, .layer > .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.layer--far { height: 74vh; opacity: .9; filter: saturate(calc(1 - var(--heat) * .3)); }
-.layer--mid { height: 58vh; }
-.layer--near { height: 34vh; }
-.layer--ceiling { top: 0; bottom: auto; height: 24vh; }
-.layer--ceiling > svg, .layer--ceiling > .art { object-position: 50% 0%; }
-.layer--ceiling > .art { bottom: auto; height: auto; } /* the generated strip keeps its own proportions */
-.scene__sky.has-art ~ .scene__aurora { opacity: calc(.4 - var(--heat)); } /* the painted sky has its own aurora */
 
 /* stars */
 .scene__stars { position: absolute; inset: 0 0 40% 0; opacity: calc(1 - var(--heat) * 1.4); }
@@ -98,6 +89,5 @@
 .is-playing .scene__dim { opacity: 1; }
 
 [data-theme="day"] .scene__stars, [data-theme="day"] .scene__aurora { display: none; }
-[data-theme="day"] .layer { filter: brightness(1.28) saturate(.85); }
-[data-theme="day"] .layer--ceiling { filter: brightness(1.6) saturate(.7); }
+[data-theme="day"] .scene__sky .art { filter: brightness(1.45) saturate(.75); } /* until a painted noon sky is installed */
 [data-theme="day"] .scene__dim { background: linear-gradient(180deg, rgba(230, 246, 255, .5), rgba(230, 246, 255, .15) 40%, rgba(230, 246, 255, .45)); }

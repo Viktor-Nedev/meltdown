@@ -39,5 +39,5 @@
   100% { transform: translate(-50%, -60px) scale(1.6); opacity: 0; }
 }
 @keyframes crack-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes logo-sway { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
+@keyframes logo-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }

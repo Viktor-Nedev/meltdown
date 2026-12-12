@@ -52,13 +52,11 @@ export function startCountdown(onNewDay) {
   timer = setInterval(tick, 1000);
 }
 
-/** Preloader finished: letters drop onto the ledge, then the card and Mel arrive. */
+/** Preloader finished: letters drop in, then the card and Mel arrive. */
 export function introTitle() {
   if (reduced()) return;
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  tl.from('.scene .layer', { yPercent: 12, opacity: 0, duration: 1.4, stagger: 0.08 }, 0)
-    .from('.scene__aurora', { opacity: 0, duration: 2 }, 0)
-    .from('.logo-ledge', { scaleX: 0, duration: 0.9, ease: 'power3.inOut' }, 0.15)
+  tl.from('.scene__sky', { scale: 1.08, opacity: 0.4, duration: 2.2, ease: 'power2.out' }, 0)
     .from('.logo__tile', { y: -140, rotate: () => gsap.utils.random(-25, 25), opacity: 0, duration: 1, stagger: 0.06, ease: 'back.out(1.7)' }, 0.35)
     .from('[data-reveal]', { y: 30, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.8)
     .from('.mascot', { x: 120, rotate: 12, opacity: 0, duration: 1.1, ease: 'back.out(1.4)' }, 1.0)
@@ -81,7 +79,6 @@ export function toGame(showGame) {
   tl.to('.logo__tile', { y: 80, scaleY: 0.2, opacity: 0, duration: 0.45, stagger: { each: 0.04, from: 'random' }, ease: 'power2.in' }, 0)
     .to(['.title__tag', '.daycard', '.title__foot'], { y: 40, opacity: 0, duration: 0.4, stagger: 0.05, ease: 'power2.in' }, 0)
     .to('.mascot', { x: 140, opacity: 0, duration: 0.5, ease: 'power2.in' }, 0)
-    .to('.scene .layer', { yPercent: -6, duration: 1, ease: 'power3.inOut' }, 0.1)
     .add(() => {
       title.hidden = true;
       game.hidden = false;
@@ -101,6 +98,5 @@ export function toTitle(after) {
   after?.();
   if (reduced()) return;
   gsap.set(['.logo__tile', '.title__tag', '.daycard', '.title__foot', '.mascot'], { clearProps: 'all' });
-  gsap.fromTo('.scene .layer', { yPercent: -6 }, { yPercent: 0, duration: 1, ease: 'power3.out' });
   introTitle();
 }
