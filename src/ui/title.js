@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { SIZE_NAMES, msToMidnight, formatCountdown } from '../game/daily.js';
 import * as store from '../game/store.js';
+import { artImg } from '../modules/art.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,7 +19,7 @@ export function fillDayCard({ cal, puzzles, lex }) {
   const day = store.getDay(n);
   const ps = puzzles.days[cal.index(n)];
   $('[data-day-label]').textContent = `Meltdown #${n} · ${cal.label(n)}`;
-  $('[data-forecast]').innerHTML = `<span class="forecast__name">Forecast: <b>${fc.name}</b></span>
+  $('[data-forecast]').innerHTML = `<span class="forecast__name">${artImg(`icons/forecast-${fc.name.toLowerCase()}.webp`, 'forecast__icon')}Forecast: <b>${fc.name}</b></span>
     <span class="forecast__bar" aria-label="Difficulty ${fc.level} of 7">${Array.from({ length: 7 }, (_, k) => `<i class="${k < fc.level ? 'on' : ''}"></i>`).join('')}</span>
     <span class="forecast__blurb">${fc.blurb}</span>`;
   $('[data-day-icicles]').innerHTML = ps.map((p, i) => {

@@ -5,6 +5,7 @@ import { SIZE_NAMES } from '../game/daily.js';
 import * as store from '../game/store.js';
 import { sfx } from './audio.js';
 import { setHeat } from './scene.js';
+import { artImg } from '../modules/art.js';
 
 gsap.registerPlugin(Flip);
 
@@ -696,13 +697,14 @@ export class Board {
     const r = this.el.result;
     r.innerHTML = `
       <div class="result__card result--${ice.status}">
+        ${artImg(`props/${{ won: 'mel-happy', melted: 'mel-melted' }[ice.status] ?? 'mel-worried'}.webp`, 'result__mel')}
         <p class="result__eyebrow">${SIZE_NAMES[this.active]} icicle · ${ice.start.length} → ${ice.word.length}${ice.core < ice.word.length ? ` <span>(core ${ice.core})</span>` : ''}</p>
         <h2 class="result__title">${head[0]}</h2>
         <p class="result__sub">${head[1]}</p>
         <div class="result__score">
           <p><b>${ice.score}</b><span>/ ${ice.max} max</span></p>
           <div class="result__bar" style="--p:${Math.min(1, ice.score / ice.max)}"><i></i></div>
-          <p class="result__pct">${perfect ? '🏆 Perfect score!' : `${pct}% of the best possible`}${ice.won ? ` · <span>+${ice.bonus} full-melt bonus</span>` : ''}</p>
+          <p class="result__pct">${perfect ? `${artImg('props/trophy.webp', 'result__trophy') || '🏆'} Perfect score!` : `${pct}% of the best possible`}${ice.won ? ` · <span>+${ice.bonus} full-melt bonus</span>` : ''}</p>
         </div>
         <p class="result__route">${routeHTML.map((w) => `<span>${w}</span>`).join('<i>›</i>')}</p>
         <p class="result__paths">${counted ? `You found <b>1 of ${ice.paths}</b> melt path${ice.paths > 1 ? 's' : ''} to the core.` : ice.won ? 'You reached the core with a refreeze — a secret route!' : ice.paths ? `There ${ice.paths > 1 ? 'were' : 'was'} <b>${ice.paths}</b> path${ice.paths > 1 ? 's' : ''} to the core.` : 'This core could only be reached with a refreeze.'}</p>

@@ -476,3 +476,20 @@
 @media (min-width: 900px) and (min-height: 760px) {
   .stage { grid-template-columns: 60px minmax(0, 1fr) 60px; padding: 1.1rem 1rem; }
 }
+
+/* ---------- optional painted pieces (art.json) ---------- */
+.ledge, .puddle__water { isolation: isolate; }
+.ledge > .art { position: absolute; z-index: -1; left: -4%; width: 108%; top: -45%; height: 190%; object-fit: fill; pointer-events: none; }
+.ledge.has-art { background: none; box-shadow: none; }
+.ledge.has-art::before { display: none; }
+.puddle__water > .art { position: absolute; z-index: -1; inset: -14% -5%; width: 110%; height: 128%; object-fit: fill; pointer-events: none; }
+.puddle__water.has-art { background: none; box-shadow: none; }
+.tile__block::before { /* ice grain texture inside every letter block */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: var(--art-ice-tile, none) center / cover;
+  mix-blend-mode: soft-light; opacity: .7;
+}
+.tile__char { position: relative; z-index: 1; }
+.result__mel { width: 96px; height: auto; margin: -64px auto -.2rem; filter: drop-shadow(0 10px 14px rgba(3, 10, 30, .5)); }
+.result__trophy { width: 1.5em; height: auto; vertical-align: -.35em; }
+.forecast__icon { width: 1.7em; height: auto; vertical-align: -.45em; margin-right: .2em; }

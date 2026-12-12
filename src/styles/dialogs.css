@@ -194,3 +194,9 @@
 .summary__meta time { color: var(--text); font-variant-numeric: tabular-nums; }
 
 body.has-dialog .game, body.has-dialog .title { filter: blur(1px); }
+
+/* optional header illustration (art.json); hidden until the image is installed */
+.sheet__art { display: none; margin: -.4rem auto -.2rem; width: clamp(96px, 26vw, 140px); }
+.sheet__art.has-art { display: block; }
+.sheet__art .art { width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(3, 10, 30, .45)); }
+.summary__mel { display: block; width: 56px; height: auto; margin: 0 auto; }

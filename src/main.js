@@ -10,7 +10,7 @@ import './styles/board.css';
 import './styles/dialogs.css';
 import './styles/ambient.css';
 
-import { loadArt } from './modules/art.js';
+import { loadArt, hasArt } from './modules/art.js';
 import { runPreloader } from './modules/preloader.js';
 import { decodeWords, Lexicon } from './game/engine.js';
 import { Calendar } from './game/daily.js';
@@ -55,6 +55,11 @@ const ready = Promise.all([document.fonts.ready, loadArt(`${BASE}assets/`), data
 let game = null;
 
 runPreloader(ready, { reduced }).then(async () => {
+  if (hasArt('icons/app-icon.webp')) { // painted app icon for tabs and home screens
+    const href = `${BASE}assets/icons/app-icon.webp`;
+    document.querySelector('link[rel="icon"]')?.setAttribute('href', href);
+    document.head.insertAdjacentHTML('beforeend', `<link rel="apple-touch-icon" href="${href}" />`);
+  }
   const { puzzles, words } = await dataReady;
   const lex = new Lexicon(words, puzzles.values, puzzles.bonusPerLetter);
   const cal = new Calendar(puzzles.epoch, puzzles.days.length);
