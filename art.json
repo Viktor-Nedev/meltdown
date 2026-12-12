@@ -1,0 +1,74 @@
+{
+  "$comment": "Image plan. `python tools/art.py prompts art.json` writes docs/image-prompts.md; `python tools/art.py install art.json` installs the images saved as art-raw/<id>.png. The style anchor, background rule and negative prompt are appended to every prompt automatically. kind: full | layer | cutout | texture. out: folder under public/assets/. The game already looks finished with the drawn SVG fallbacks; every image here is an upgrade, not a requirement.",
+  "title": "Image prompts — Meltdown (the glacier cave)",
+  "key": "purple",
+  "chroma": {
+    "purple": "#8000FF",
+    "green": "#00FF00"
+  },
+  "style_anchor": "Stylized faceted low-poly 2D vector illustration for a cozy puzzle game, crisp geometric planes with soft gradients inside each facet, cool blue-hour light from the upper left with a faint warm amber glow low on the horizon, limited palette of deep night navy #0C1A38, glacier blue #1F4479, ice blue #8FDCFF, pale frost #D9F3FF, snow white #F3FAFF, aurora mint #5CF5C0 and a small touch of warm amber #FFB547, clean edges, no outlines, subtle sparkle on ice edges, calm and magical mood, cohesive illustrated game world.",
+  "negative": "No text, no letters, no numbers, no logos, no watermark, no signature, no frame, no border, no photorealism, no people, no animals, no duplicate objects.",
+  "assets": [
+    {
+      "id": "ice-cliffs",
+      "kind": "layer",
+      "out": "scene",
+      "aspect": "16:9",
+      "covers": "the lower 45%",
+      "style_master": true,
+      "prompt": "A row of tall faceted glacier ice cliffs and seracs in the middle distance, blocky crystalline columns of different heights with flat snowy tops, glacier blue #1F4479 shadow faces and bright ice blue #8FDCFF lit faces, thin pale frost #D9F3FF highlights along the edges, a few darker crevasses between the blocks.",
+      "used_in": "background, middle layer (behind the board)"
+    },
+    {
+      "id": "sky",
+      "kind": "full",
+      "out": "scene",
+      "aspect": "16:9",
+      "prompt": "A wide night sky at blue hour seen from inside a glacier cave mouth: smooth vertical gradient from deep navy #060C1D at the top through #0D2550 to soft glacier blue #2B5B92 at the horizon, two or three soft flowing aurora ribbons in mint #5CF5C0 and soft violet #A08FFF across the upper half, a sprinkle of small stars. Only sky: no mountains, no ground, no moon, no clouds.",
+      "used_in": "background, sky (warms up with the heat in code)"
+    },
+    {
+      "id": "glacier-far",
+      "kind": "layer",
+      "out": "scene",
+      "aspect": "16:9",
+      "covers": "the lower 55%",
+      "prompt": "A distant range of sharp faceted snowy mountains seen far away, a long jagged silhouette of peaks with snow caps, hazy muted blue #7EA8D6 lit slopes and #4F78AD shadow slopes, lighter atmospheric haze near the base, very little detail.",
+      "used_in": "background, far layer"
+    },
+    {
+      "id": "snow-ground",
+      "kind": "layer",
+      "out": "scene",
+      "aspect": "16:9",
+      "covers": "the lower 28%",
+      "prompt": "Soft rolling snow drifts in the near foreground, smooth rounded mounds of snow white #F3FAFF with pale blue #BCD9F0 shadows in the hollows and a slightly darker blue #6C93BE at the very bottom, tiny sparkles on the crests, a couple of small faceted ice rocks half buried in the snow.",
+      "used_in": "background, front layer"
+    },
+    {
+      "id": "ceiling-icicles",
+      "kind": "cutout",
+      "out": "props",
+      "aspect": "21:9",
+      "max": 2400,
+      "prompt": "A long horizontal strip of frozen cave ceiling seen from below: a dark navy #0C1A38 rock band with a slightly wavy lower edge running across the whole width, and dozens of hanging icicles of very different lengths along it, translucent ice blue #8FDCFF icicles with pale frost #D9F3FF highlights and thin white glints, the strip occupies only the top 40% of the image as one wide band.",
+      "used_in": "top of the screen, hanging over the logo and the game bar"
+    },
+    {
+      "id": "mascot-mel",
+      "kind": "cutout",
+      "out": "props",
+      "aspect": "2:3",
+      "prompt": "Mel, a friendly round snowman made of three stacked snowballs, waving with one twig arm, small black coal eyes and buttons, an orange carrot nose, a red-orange #FF5B3D knitted scarf with fluttering ends, a small navy #1F4479 top hat with an amber #FFB547 band, a single tiny drop of melt water on the cheek, full body, slight three-quarter view, standing on a tiny patch of snow.",
+      "used_in": "title screen guide character (bottom right)"
+    },
+    {
+      "id": "frost-texture",
+      "kind": "texture",
+      "out": "textures",
+      "aspect": "1:1",
+      "prompt": "Seamless tileable texture of delicate frost crystals and fern-like ice patterns on dark glass, pale frost #D9F3FF crystals on a deep navy #0C1A38 base, evenly spread with no focal point, subtle and low contrast.",
+      "used_in": "faint frost on the game board panel (CSS var --art-frost-texture)"
+    }
+  ]
+}

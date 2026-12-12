@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Dev-only composition for the social preview image (public/og.png, 1200×630).
+  Rebuild it with:  npm run og   (needs `npm run dev` running and Chrome or Edge installed)
+-->
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <title>Meltdown — OG image</title>
+  <style>
+    html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+    .scene__snow, .scene__stars i { animation-play-state: paused !important; }
+    .og {
+      position: fixed; inset: 0; z-index: 5;
+      display: grid; place-items: center; align-content: center; gap: 26px;
+      padding: 40px 60px 60px; text-align: center;
+    }
+    .og .logo { font-size: 6rem; gap: 10px; }
+    .og .logo-wrap { margin-bottom: 18px; }
+    .og .logo__tile { animation: none; }
+    .og .logo__drip { animation: none; opacity: .9; }
+    .og__card { display: grid; justify-items: center; gap: 18px; padding: 22px 34px 26px; border-radius: 28px; background: rgba(9, 22, 50, .8); border: 1px solid rgba(143, 220, 255, .25); box-shadow: 0 30px 60px -20px rgba(3, 10, 30, .8); backdrop-filter: blur(10px); }
+    .og__tag { font-family: var(--font-body); font-size: 2.05rem; font-weight: 600; color: var(--text); max-width: 26ch; line-height: 1.2; text-shadow: 0 2px 14px rgba(4, 10, 30, .8); }
+    .og__chain { display: flex; gap: 10px; align-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 1.25rem; color: var(--frost); }
+    .og__chain b { padding: 8px 14px; border-radius: 12px; background: rgba(11, 26, 56, .78); border: 1px solid rgba(143, 220, 255, .35); letter-spacing: .08em; }
+    .og__chain b:last-child { background: var(--sun); color: #3a1804; border-color: transparent; }
+    .og__chain i { font-style: normal; color: var(--ice); }
+    .og .mascot { display: block; position: fixed; right: 40px; bottom: 18px; width: 140px; animation: none; z-index: 1; }
+    .og__badge { position: fixed; left: 40px; bottom: 30px; padding: 8px 14px; border-radius: 12px; background: rgba(9, 22, 50, .8); font-family: var(--font-mono); font-size: .95rem; color: var(--frost); letter-spacing: .14em; text-transform: uppercase; }
+    .og__badge b { color: var(--sun); }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene__sky"></div>
+    <div class="scene__stars" data-stars="70"></div>
+    <div class="scene__aurora"><i></i><i></i><i></i></div>
+    <div class="scene__sun"><i></i></div>
+    <div class="layer layer--far"><svg class="fallback" data-ridge="far"></svg></div>
+    <div class="layer layer--mid"><svg class="fallback" data-ridge="mid"></svg></div>
+    <div class="layer layer--near"><svg class="fallback" data-ridge="near"></svg></div>
+    <div class="scene__fog"><i></i><i></i></div>
+    <div class="layer layer--ceiling"><svg class="fallback" data-ridge="ceiling"></svg></div>
+    <div class="scene__dim"></div>
+  </div>
+
+  <main class="og">
+    <div class="logo-wrap">
+      <div class="logo-ledge"></div>
+      <h1 class="logo" aria-label="Meltdown"></h1>
+    </div>
+    <div class="og__card">
+    <p class="og__tag">Melt one letter at a time. What's left must still be a word.</p>
+    <p class="og__chain"><b>STRING</b><i>→</i><b>STING</b><i>→</i><b>SING</b><i>→</i><b>SIN</b><i>→</i><b>IN</b><i>→</i><b>I</b></p>
+    </div>
+    <figure class="mascot"><svg viewBox="0 0 200 300" data-mascot></svg></figure>
+    <p class="og__badge">A new melt <b>every midnight</b></p>
+  </main>
+
+  <script type="module" src="./og.js"></script>
+</body>
+</html>
