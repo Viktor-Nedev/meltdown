@@ -28,6 +28,8 @@
   <!-- ============ SCENE: the glacier cave, always behind everything ============ -->
   <div class="scene" aria-hidden="true">
     <div class="scene__sky"><img class="art" data-art="scene/sky.webp" alt="" /></div>
+    <div class="scene__sky-alt scene__sky-day"><img class="art" data-art="scene/sky-day.webp" alt="" /></div>
+    <div class="scene__sky-alt scene__sky-warm"><img class="art" data-art="scene/sky-warm.webp" alt="" /></div>
     <div class="scene__stars" data-stars="70"></div>
     <div class="scene__aurora"><i></i><i></i><i></i></div>
     <div class="scene__sun"><i></i></div>
@@ -124,6 +126,7 @@
 
       <div class="ice">
         <div class="ledge" aria-hidden="true">
+          <img class="art" data-art="props/ledge.webp" alt="" />
           <svg class="ledge__crack" viewBox="0 0 400 40" preserveAspectRatio="none"><path pathLength="1" d="M0 22 L40 18 L62 26 L95 15 L120 24 L160 12 L190 25 L230 16 L262 27 L300 14 L330 22 L370 17 L400 24" /></svg>
         </div>
         <div class="icicle" data-icicle role="group" aria-label="Letters"></div>
@@ -132,6 +135,7 @@
 
       <div class="puddle" data-puddle>
         <div class="puddle__water">
+          <img class="art" data-art="props/puddle.webp" alt="" />
           <div class="puddle__ripples" aria-hidden="true"><i></i><i></i><i></i></div>
           <ul class="puddle__drops" data-drops aria-label="The puddle"></ul>
         </div>
@@ -160,6 +164,7 @@
   <dialog class="sheet" id="dlg-howto" aria-labelledby="howto-title">
     <div class="sheet__inner">
       <button class="sheet__close" data-close aria-label="Close">×</button>
+      <figure class="sheet__art"><img class="art" data-art="props/mel-thinking.webp" alt="" /></figure>
       <p class="eyebrow">How to play</p>
       <h2 class="sheet__title" id="howto-title">Melt the word.<br />Keep it a word.</h2>
       <div class="demo" data-demo aria-hidden="true">
@@ -182,6 +187,7 @@
   <dialog class="sheet" id="dlg-stats" aria-labelledby="stats-title">
     <div class="sheet__inner">
       <button class="sheet__close" data-close aria-label="Close">×</button>
+      <figure class="sheet__art"><img class="art" data-art="props/mel-reading.webp" alt="" /></figure>
       <p class="eyebrow">Ice core sample</p>
       <h2 class="sheet__title" id="stats-title">Your statistics</h2>
       <div class="stats" data-stats></div>
@@ -191,6 +197,7 @@
   <dialog class="sheet" id="dlg-archive" aria-labelledby="archive-title">
     <div class="sheet__inner">
       <button class="sheet__close" data-close aria-label="Close">×</button>
+      <figure class="sheet__art"><img class="art" data-art="props/ice-calendar.webp" alt="" /></figure>
       <p class="eyebrow">The frozen calendar</p>
       <h2 class="sheet__title" id="archive-title">Archive</h2>
       <p class="sheet__note">Play any past day. Archive games don't count toward your streak.</p>
@@ -211,6 +218,7 @@
   <dialog class="sheet" id="dlg-day" aria-labelledby="day-title">
     <div class="sheet__inner">
       <button class="sheet__close" data-close aria-label="Close">×</button>
+      <figure class="sheet__art"><img class="art" data-art="props/mel-sleeping.webp" alt="" /></figure>
       <p class="eyebrow" data-summary-eyebrow>Day complete</p>
       <h2 class="sheet__title" id="day-title" data-summary-title>All three melted</h2>
       <div class="summary" data-summary></div>

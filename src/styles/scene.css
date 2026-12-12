@@ -14,6 +14,12 @@
   opacity: calc(var(--heat) * .78);
 }
 .scene__sky .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* optional painted variants: the same cave at noon (day theme) and at sunset (fades in with the heat) */
+.scene__sky-alt { position: absolute; inset: 0; pointer-events: none; }
+.scene__sky-alt .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene__sky-day { display: none; }
+[data-theme="day"] .scene__sky-day { display: block; }
+.scene__sky-warm { opacity: calc(var(--heat) * 1.15); }
 
 .art { opacity: 0; }
 .has-art > .art { opacity: 1; }
