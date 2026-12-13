@@ -1,3 +1,4 @@
+import { meltTile } from './lettermelt.js';
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { Icicle, RULES } from '../game/engine.js';
@@ -372,37 +373,51 @@ export class Board {
       done();
       return;
     }
-    const r = tile.getBoundingClientRect();
     const target = this.dropTarget();
     const fly = document.createElement('i');
     fly.className = `fly-drop ${rareClass(this.lex.values[res.letter])}`;
     fly.textContent = res.letter;
-    document.body.append(fly);
-    gsap.set(fly, { left: r.left + r.width / 2, top: r.bottom - 6, xPercent: -50, yPercent: -50, scale: 0.4, opacity: 0 });
 
-    const tl = gsap.timeline({ onComplete: done });
-    tl.to(tile.querySelector('.tile__block'), { scaleY: 0.08, scaleX: 0.7, y: 26, opacity: 0, duration: 0.42, ease: 'power2.in', transformOrigin: '50% 100%' })
-      .to(tile.querySelector('.tile__tip'), { scaleY: 0, opacity: 0, duration: 0.3 }, 0)
-      .to(fly, { opacity: 1, scale: 1, duration: 0.18 }, 0.2)
-      .to(fly, { top: target.y, left: target.x, duration: 0.5, ease: 'power2.in' }, 0.32)
-      .to(fly, { scaleY: 1.25, scaleX: 0.85, duration: 0.5, ease: 'power2.in' }, 0.32)
-      .add(() => {
-        fly.remove();
-        this.splash(target.x, target.y);
-        sfx.splash();
-        this.renderPuddle();
-        const newDrop = this.el.drops.querySelector(`[data-drop="${res.drop.id}"]`);
-        if (newDrop) gsap.fromTo(newDrop, { scale: 0.2, y: -14 }, { scale: 1, y: 0, duration: 0.6, ease: 'elastic.out(1, .45)' });
-        this.bumpScore();
-      }, 0.82)
-      .add(() => {
-        const state = Flip.getState(others);
-        tile.remove();
-        this.ids.splice(i, 1);
-        others.forEach((t, k) => { t.dataset.i = k; });
-        Flip.from(state, { duration: 0.45, ease: 'power3.inOut' });
-      }, 0.44)
-      .add(() => this.renderIcicle(), 0.95);
+    // heat: the neighbours shiver, steam lifts off the chosen letter
+    sfx.sizzle();
+    this.steam(tile);
+    const near = [others[i - 1], others[i]].filter(Boolean).map((t) => t.querySelector('.tile__block'));
+    gsap.fromTo(near, { rotate: 0 }, { keyframes: [{ rotate: -2.5 }, { rotate: 2 }, { rotate: -1 }, { rotate: 0 }], duration: 0.4, ease: 'none' });
+
+    let landed = false;
+    const land = () => {
+      if (landed) return;
+      landed = true;
+      fly.remove();
+      this.splash(target.x, target.y);
+      sfx.splash();
+      this.renderPuddle();
+      const newDrop = this.el.drops.querySelector(`[data-drop="${res.drop.id}"]`);
+      if (newDrop) gsap.fromTo(newDrop, { scale: 0.2, y: -14 }, { scale: 1, y: 0, duration: 0.6, ease: 'elastic.out(1, .45)' });
+      this.bumpScore();
+    };
+    const close = () => {
+      const state = Flip.getState(others);
+      tile.remove();
+      this.ids.splice(i, 1);
+      others.forEach((t, k) => { t.dataset.i = k; });
+      Flip.from(state, { duration: 0.5, ease: 'power3.inOut' });
+    };
+
+    const melt = meltTile(tile, {
+      onDetach: (x, y) => {
+        sfx.drip(0.9 + Math.random() * 0.2);
+        document.body.append(fly);
+        gsap.set(fly, { left: x, top: y, xPercent: -50, yPercent: -50, scaleX: 0.9, scaleY: 1.2 });
+        gsap.timeline()
+          .to(fly, { top: target.y, left: target.x, duration: 0.5, ease: 'power2.in' }, 0)
+          .to(fly, { scaleY: 1.3, scaleX: 0.82, duration: 0.5, ease: 'power2.in' }, 0)
+          .add(land, 0.5);
+        setTimeout(land, 1400);
+      },
+    });
+    setTimeout(close, melt.detachAt - 120);
+    setTimeout(() => { this.renderIcicle(); done(); }, melt.detachAt + 560);
   }
 
   dropTarget() {
