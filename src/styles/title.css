@@ -7,7 +7,7 @@
   padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(3.5rem, env(safe-area-inset-bottom));
   overflow-y: auto;
 }
-.title__inner { display: grid; justify-items: center; gap: clamp(.8rem, 2.2vh, 1.4rem); width: min(100%, 680px); text-align: center; }
+.title__inner { zoom: var(--fit, 1); display: grid; justify-items: center; gap: clamp(.8rem, 2.2vh, 1.4rem); width: min(100%, 680px); text-align: center; }
 
 .logo-wrap { position: relative; padding-top: 10px; }
 .logo {
@@ -209,15 +209,38 @@
   .chipbtn .icon-art { width: 17px; height: 17px; }
   .title__foot-more { display: none; }
 }
+/* ---------- fit the whole title screen in one view, no scrolling ---------- */
 @media (max-height: 880px) {
-  .title { align-content: safe center; gap: 1.1rem; }
+  .title { align-content: safe center; gap: .7rem; padding-top: max(.9rem, env(safe-area-inset-top)); padding-bottom: max(.7rem, env(safe-area-inset-bottom)); }
   .title__foot { position: static; translate: none; margin: 0 auto; }
+  .title__inner { gap: .7rem; }
+  .logo { font-size: clamp(2.2rem, min(10.5vw, 9.5vh), 6rem); }
+  .daycard { gap: .65rem; padding-top: 1.35rem; padding-bottom: .9rem; }
+  .forecast { padding: .55rem .8rem; }
+  .forecast__icon { width: 46px; height: 46px; }
+  .mini { padding-top: .45rem; padding-bottom: .55rem; }
+  .mini__ice { height: 50px; }
+  .daycard__play { margin-top: .2rem; }
+  .btn--xl { padding-block: .8em; }
+  .chipbtn { min-height: 36px; }
+  .daycard__meta { padding-top: .6rem; }
 }
-@media (max-height: 700px) {
-  .title { align-items: start; }
+@media (max-height: 740px) {
+  .title__inner { gap: .55rem; }
+  .title__tag { padding: .3rem .9rem; font-size: .88rem; }
+  .daycard { gap: .55rem; padding-top: 1.2rem; }
+  .forecast__blurb { display: none; }
+  .forecast__icon { width: 40px; height: 40px; }
+  .mini__ice { height: 40px; margin-bottom: .1rem; }
+  .mini__state { margin-top: .2rem; }
+  .btn--xl { font-size: 1.1rem; padding-block: .7em; }
   .mascot { display: none; }
 }
-
+@media (max-height: 640px) {
+  .mini__len { display: none; }
+  .daycard__meta { padding-top: .45rem; font-size: .74rem; }
+  .title__tag { display: none; }
+}
 [data-theme="day"] .daycard {
   background: radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, .7), transparent 60%), linear-gradient(180deg, rgba(246, 252, 255, .93), rgba(222, 240, 255, .93));
   border-color: rgba(31, 68, 121, .2);

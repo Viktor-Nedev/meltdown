@@ -50,7 +50,27 @@ export function fillDayCard({ cal, puzzles, lex }) {
   $('[data-play-label]').textContent = done === 3 ? 'See today’s melt' : started ? 'Keep melting' : 'Play today’s melt';
   const { current } = store.streaks(n);
   $('[data-streak]').innerHTML = current ? `<b>${current}</b>-day streak` : 'Start your streak today';
+  fitTitle();
 }
+
+/** Last resort after the CSS height steps: shrink the title column so nothing ever needs scrolling. */
+export function fitTitle() {
+  const t = $('#title');
+  const inner = $('.title__inner');
+  if (!t || !inner || t.hidden) return;
+  t.style.setProperty('--fit', 1);
+  const overflow = t.scrollHeight - t.clientHeight;
+  if (overflow <= 0) return;
+  const h = inner.offsetHeight;
+  t.style.setProperty('--fit', Math.max(0.5, (h - overflow - 4) / h).toFixed(3));
+}
+let fitQueued = false;
+addEventListener('resize', () => {
+  if (fitQueued) return;
+  fitQueued = true;
+  requestAnimationFrame(() => { fitQueued = false; fitTitle(); });
+});
+document.fonts?.ready.then(() => fitTitle());
 
 let timer = null;
 export function startCountdown(onNewDay) {
@@ -111,6 +131,7 @@ export function toTitle(after) {
   game.hidden = true;
   title.hidden = false;
   after?.();
+  fitTitle();
   if (reduced()) return;
   gsap.set(['.logo__tile', '.title__tag', '.daycard', '.title__foot', '.mascot'], { clearProps: 'all' });
   introTitle();
