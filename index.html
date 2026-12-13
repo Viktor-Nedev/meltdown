@@ -55,20 +55,22 @@
 
       <div class="daycard" data-reveal>
         <div class="daycard__cap" aria-hidden="true"><img class="art" data-art="props/ledge.webp" alt="" /></div>
-        <div class="daycard__head">
-          <p class="eyebrow" data-day-label>#1</p>
-          <p class="forecast" data-forecast></p>
-        </div>
+        <header class="daycard__head">
+          <p class="daycard__no">Meltdown <b data-day-no>#1</b></p>
+          <p class="daycard__date" data-day-date></p>
+        </header>
+        <div class="forecast" data-forecast></div>
         <ul class="daycard__icicles" data-day-icicles></ul>
-        <button class="btn btn--sun btn--xl" data-action="play"><img class="art btn__cap" data-art="props/btn-snowcap.webp" alt="" /><span data-play-label>Play today's melt</span></button>
-        <div class="daycard__links">
-          <button class="link" data-action="howto">How to play</button>
-          <span aria-hidden="true">·</span>
-          <button class="link" data-action="archive">Archive</button>
-          <span aria-hidden="true">·</span>
-          <button class="link" data-action="stats">Stats</button>
-        </div>
-        <p class="daycard__meta"><span data-streak></span><span>Next freeze in <time data-countdown>--:--:--</time></span></p>
+        <button class="btn btn--sun btn--xl daycard__play" data-action="play"><img class="art btn__cap" data-art="props/btn-snowcap.webp" alt="" /><span data-play-label>Play today's melt</span></button>
+        <nav class="daycard__links" aria-label="More">
+          <button class="chipbtn" data-action="howto"><img class="art icon-art" data-art="icons/icon-help.webp" alt="" />How to play</button>
+          <button class="chipbtn" data-action="archive"><img class="art icon-art" data-art="icons/icon-calendar.webp" alt="" />Archive</button>
+          <button class="chipbtn" data-action="stats"><img class="art icon-art" data-art="icons/icon-stats.webp" alt="" />Stats</button>
+        </nav>
+        <footer class="daycard__meta">
+          <span class="daycard__streak" data-streak></span>
+          <span class="daycard__clock">Next freeze <time data-countdown>--:--:--</time></span>
+        </footer>
       </div>
     </div>
 

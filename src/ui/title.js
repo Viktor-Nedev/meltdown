@@ -18,25 +18,38 @@ export function fillDayCard({ cal, puzzles, lex }) {
   const fc = cal.forecast(n);
   const day = store.getDay(n);
   const ps = puzzles.days[cal.index(n)];
-  $('[data-day-label]').textContent = `Meltdown #${n} · ${cal.label(n)}`;
-  $('[data-forecast]').innerHTML = `<span class="forecast__name">${artImg(`icons/forecast-${fc.name.toLowerCase()}.webp`, 'forecast__icon')}Forecast: <b>${fc.name}</b></span>
-    <span class="forecast__bar" aria-label="Difficulty ${fc.level} of 7">${Array.from({ length: 7 }, (_, k) => `<i class="${k < fc.level ? 'on' : ''}"></i>`).join('')}</span>
-    <span class="forecast__blurb">${fc.blurb}</span>`;
+  $('[data-day-no]').textContent = `#${n}`;
+  $('[data-day-date]').textContent = cal.label(n);
+  const fcEl = $('[data-forecast]');
+  fcEl.dataset.level = fc.level;
+  fcEl.innerHTML = `${artImg(`icons/forecast-${fc.name.toLowerCase()}.webp`, 'forecast__icon') || '<span class="forecast__icon forecast__icon--plain" aria-hidden="true">❄</span>'}
+    <div class="forecast__text">
+      <p class="forecast__label">Today's forecast</p>
+      <p class="forecast__name">${fc.name}</p>
+      <p class="forecast__blurb">${fc.blurb}</p>
+    </div>
+    <div class="forecast__heat" role="img" aria-label="Difficulty ${fc.level} of 7">
+      <span class="forecast__bar">${Array.from({ length: 7 }, (_, k) => `<i class="${k < fc.level ? 'on' : ''}"></i>`).join('')}</span>
+      <span class="forecast__level">${fc.level}/7</span>
+    </div>`;
   $('[data-day-icicles]').innerHTML = ps.map((p, i) => {
     const s = day.ice[i];
     const status = !s ? 'new' : s.status === 'playing' ? 'playing' : s.status;
-    const label = { new: `${p.w.length} letters`, playing: 'in progress', won: 'full melt ✓', melted: 'meltdown 🔥', stuck: 'frozen', stopped: 'stopped' }[status];
+    const label = { new: 'Not started', playing: 'In progress', won: 'Full melt', melted: 'Meltdown', stuck: 'Frozen', stopped: 'Stopped' }[status];
     const score = s && s.status !== 'playing' ? (s.puddle.reduce((a, d) => a + d.points, 0) + (s.status === 'won' ? lex.bonus(p.w) : 0)) : null;
     const icicle = artImg(`props/icicle-${['small', 'medium', 'large'][i]}.webp`, 'mini__art')
       || '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M2 4h36l-5 8-3 14-4-9-3 24-4-20-3 9-3-16-3 7-4-9z"/></svg>';
-    return `<li class="mini mini--${i} is-${status}">${icicle}
-      <b>${SIZE_NAMES[i]}</b><span>${label}</span>${score !== null ? `<em>${score} pts</em>` : ''}</li>`;
+    return `<li class="mini mini--${i} is-${status}">
+      <span class="mini__ice">${icicle}</span>
+      <b>${SIZE_NAMES[i]}</b>
+      <span class="mini__len">${p.w.length} letters</span>
+      <span class="mini__state">${score !== null ? `${label} · <em>${score} pts</em>` : label}</span></li>`;
   }).join('');
   const done = day.ice.filter((s) => s && s.status !== 'playing').length;
   const started = day.ice.some((s) => s && (s.trail?.length ?? 0) > 1);
   $('[data-play-label]').textContent = done === 3 ? 'See today’s melt' : started ? 'Keep melting' : 'Play today’s melt';
   const { current } = store.streaks(n);
-  $('[data-streak]').innerHTML = current ? `🔥 <b>${current}</b>-day streak` : 'Start a streak today';
+  $('[data-streak]').innerHTML = current ? `<b>${current}</b>-day streak` : 'Start your streak today';
 }
 
 let timer = null;
