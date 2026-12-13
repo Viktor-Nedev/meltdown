@@ -254,3 +254,12 @@
 [data-theme="day"] .daycard__meta { border-top-color: rgba(31, 68, 121, .14); }
 [data-theme="day"] .daycard__clock time { background: rgba(255, 255, 255, .8); border-color: rgba(31, 68, 121, .16); }
 [data-theme="day"] .mini.is-melted .mini__state { color: #c2410c; }
+
+/* ---------- "The Big Melt" transition ---------- */
+.meltwipe { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 900; pointer-events: none; }
+.heatburst {
+  position: fixed; inset: 0; z-index: 899; pointer-events: none;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 70%), rgba(255, 214, 120, .75), rgba(255, 140, 60, .35) 22%, rgba(255, 90, 40, .12) 45%, transparent 70%);
+  transform-origin: var(--x, 50%) var(--y, 70%);
+  mix-blend-mode: screen;
+}

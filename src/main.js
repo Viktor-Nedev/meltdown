@@ -93,7 +93,7 @@ function play(n) {
   const day = n ?? cal.today();
   sfx.unlock();
   sfx.whoosh();
-  const go = () => toGame(() => board.openDay(day));
+  const go = () => toGame(() => board.openDay(day), { title: `#${day}`, sub: cal.label(day), sfx });
   if (document.body.classList.contains('is-playing')) { board.openDay(day); return; }
   if (!store.settings.get('tutorialSeen')) {
     store.settings.set('tutorialSeen', true);

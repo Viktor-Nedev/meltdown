@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { SIZE_NAMES, msToMidnight, formatCountdown } from '../game/daily.js';
 import * as store from '../game/store.js';
 import { artImg } from '../modules/art.js';
+import { meltWipe } from './meltwipe.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -99,29 +100,67 @@ export function introTitle() {
   return tl;
 }
 
-/** Title -> game: the logo tiles melt into drops, the camera sinks toward the ledge. */
-export function toGame(showGame) {
+/**
+ * Title -> game, "The Big Melt": the Play button squashes and loses its snow cap,
+ * a heat burst rolls out from it, the MELTDOWN letters stretch and run, then a sheet
+ * of liquid ice pours over the screen and drains away to reveal the game.
+ */
+let melting = false;
+export function toGame(showGame, { title: label = '', sub = '', sfx } = {}) {
   const title = $('#title');
   const game = $('#board');
-  if (reduced()) {
+  const reveal = () => {
     title.hidden = true;
     game.hidden = false;
     document.body.classList.add('is-playing');
     showGame();
-    return;
-  }
+  };
+  if (reduced()) { reveal(); return; }
+  if (melting) return;
+  melting = true;
+
+  const btn = $('.daycard__play');
+  const r = btn?.getBoundingClientRect();
+  const heat = document.createElement('div');
+  heat.className = 'heatburst';
+  if (r) heat.style.setProperty('--x', `${r.left + r.width / 2}px`), heat.style.setProperty('--y', `${r.top + r.height / 2}px`);
+  document.body.appendChild(heat);
+
   const tl = gsap.timeline();
-  tl.to('.logo__tile', { y: 80, scaleY: 0.2, opacity: 0, duration: 0.45, stagger: { each: 0.04, from: 'random' }, ease: 'power2.in' }, 0)
-    .to(['.title__tag', '.daycard', '.title__foot'], { y: 40, opacity: 0, duration: 0.4, stagger: 0.05, ease: 'power2.in' }, 0)
-    .to('.mascot', { x: 140, opacity: 0, duration: 0.5, ease: 'power2.in' }, 0)
-    .add(() => {
-      title.hidden = true;
-      game.hidden = false;
-      document.body.classList.add('is-playing');
-      showGame();
-      gsap.fromTo('.bar, .tabs, .controls', { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'expo.out' });
-      gsap.fromTo('.thermo, .gauge, .puddle', { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.2 });
-    }, 0.6);
+  if (btn) {
+    tl.to(btn, { scaleX: 1.06, scaleY: 0.86, duration: 0.09, ease: 'power2.out' }, 0)
+      .to(btn, { scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1.1, .4)' }, 0.09);
+    const cap = btn.querySelector('.btn__cap');
+    if (cap) tl.to(cap, { y: 90, x: 30, rotate: 18, opacity: 0, duration: 0.6, ease: 'power2.in' }, 0.05);
+  }
+  tl.fromTo(heat, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, 0.02)
+    .to(heat, { opacity: 0, duration: 0.5, ease: 'power1.in' }, 0.4)
+    .to('.logo__tile', {
+      scaleY: 1.9, y: () => gsap.utils.random(70, 150), opacity: 0, transformOrigin: '50% 0%',
+      duration: 0.7, stagger: { each: 0.035, from: 'center' }, ease: 'power2.in',
+    }, 0.08)
+    .to('.title__tag', { y: 24, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.12)
+    .to('.mascot', { x: 140, rotate: 14, opacity: 0, duration: 0.5, ease: 'power2.in' }, 0.1)
+    .to(['.daycard', '.title__foot'], { y: 50, scale: 0.97, duration: 0.8, ease: 'power2.in' }, 0.18);
+
+  let drips = 0;
+  const dripTimer = sfx ? setInterval(() => { sfx.drip(0.8 + Math.random() * 0.6); if (++drips > 6) clearInterval(dripTimer); }, 120) : 0;
+  setTimeout(() => {
+    meltWipe({
+      title: label,
+      sub,
+      onCovered: () => {
+        reveal();
+        sfx?.splash();
+        heat.remove();
+        gsap.set(['.daycard', '.title__foot', '.title__tag', '.mascot', '.logo__tile', '.daycard__play', '.btn__cap'], { clearProps: 'transform,opacity,translate,rotate,scale,transformOrigin' });
+        gsap.fromTo('.bar, .tabs', { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: 'expo.out', delay: 0.45 });
+        gsap.fromTo('.controls', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out', delay: 0.85 });
+        gsap.fromTo('.thermo, .gauge, .puddle', { opacity: 0 }, { opacity: 1, duration: 0.8, delay: 0.7 });
+      },
+      onDone: () => { melting = false; clearInterval(dripTimer); },
+    });
+  }, 230);
 }
 
 export function toTitle(after) {
@@ -133,6 +172,6 @@ export function toTitle(after) {
   after?.();
   fitTitle();
   if (reduced()) return;
-  gsap.set(['.logo__tile', '.title__tag', '.daycard', '.title__foot', '.mascot'], { clearProps: 'all' });
+  gsap.set(['.logo__tile', '.title__tag', '.daycard', '.title__foot', '.mascot'], { clearProps: 'transform,opacity,translate,rotate,scale,transformOrigin' });
   introTitle();
 }
