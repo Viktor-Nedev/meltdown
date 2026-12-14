@@ -1,5 +1,8 @@
-// Every sound is synthesised with WebAudio: no files to load, tiny, and tuned to the world.
+// Sound effects are synthesised with WebAudio: no files to load, tiny, and tuned to the world.
+// The background music is one looping track (public domain), streamed by an <audio> element.
 let ctx = null;
+let sfxVol = 0.8;
+const SFX_BASE = 0.42;
 let master = null;
 let noiseBuf = null;
 let enabled = true;
@@ -11,7 +14,7 @@ function ac() {
     if (!AC) return null;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = 0.42;
+    master.gain.value = SFX_BASE * sfxVol;
     const comp = ctx.createDynamicsCompressor();
     master.connect(comp).connect(ctx.destination);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
@@ -62,6 +65,11 @@ export const sfx = {
   setEnabled(v) {
     enabled = v;
     if (!v && ctx) ctx.suspend();
+    music.sync();
+  },
+  setVolume(v) {
+    sfxVol = v;
+    if (master) master.gain.setTargetAtTime(SFX_BASE * v, ctx.currentTime, 0.05);
   },
   unlock() { ac(); },
   select(i = 0) { tone({ freq: 660 + i * 55, type: 'triangle', dur: 0.07, gain: 0.12 }); },
@@ -99,3 +107,55 @@ export const sfx = {
   whoosh() { noise({ dur: 0.7, gain: 0.12, freq: 400, q: 0.8, to: 2400 }); },
   tick() { tone({ freq: 1200, type: 'square', dur: 0.025, gain: 0.04 }); },
 };
+
+// ------------------------------------------------------------------ music
+const MUSIC_MAX = 0.55; // the slider at 100% still sits under the effects
+let el = null;
+let musicVol = 0.4;
+let started = false;
+let fade = null;
+
+function fadeTo(target, ms, then) {
+  clearInterval(fade);
+  const from = el.volume;
+  const t0 = performance.now();
+  fade = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    el.volume = Math.min(1, Math.max(0, from + (target - from) * k));
+    if (k >= 1) { clearInterval(fade); then?.(); }
+  }, 30);
+}
+const level = () => (musicVol ** 1.6) * MUSIC_MAX;
+
+export const music = {
+  /** Call from a user gesture: browsers only allow audio to start after one. */
+  start() {
+    started = true;
+    music.sync();
+  },
+  setVolume(v) {
+    musicVol = v;
+    if (el && !el.paused && musicVol > 0.001) { clearInterval(fade); el.volume = level(); }
+    music.sync();
+  },
+  sync() {
+    const want = started && enabled && musicVol > 0.001 && !document.hidden;
+    if (want) {
+      if (!el) {
+        el = new Audio(`${import.meta.env.BASE_URL}audio/music.mp3`);
+        el.loop = true;
+        el.preload = 'auto';
+        el.volume = 0;
+      }
+      if (el.paused) {
+        el.volume = 0;
+        el.play().then(() => fadeTo(level(), 1800)).catch(() => {});
+      } else {
+        fadeTo(level(), 400); // also cancels a fade-out that was on its way to pausing
+      }
+    } else if (el && !el.paused) {
+      fadeTo(0, 400, () => el.pause());
+    }
+  },
+};
+document.addEventListener('visibilitychange', () => music.sync());

@@ -5,7 +5,7 @@
 
 const KEY = 'meltdown:v1';
 
-const blank = () => ({ v: 1, days: {}, settings: { sound: true, theme: null, tutorialSeen: false, coach: 0 } });
+const blank = () => ({ v: 1, days: {}, settings: { sound: true, musicVol: 0.4, sfxVol: 0.8, theme: null, tutorialSeen: false, coach: 0 } });
 
 let data = blank();
 

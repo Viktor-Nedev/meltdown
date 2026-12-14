@@ -129,3 +129,41 @@ button:disabled { cursor: default; }
 .btn { position: relative; }
 .btn__cap { position: absolute; left: 4%; right: 4%; width: 92%; top: -14px; height: 28px; object-fit: fill; pointer-events: none; display: none; }
 .has-art > .btn__cap { display: block; }
+
+/* ---------- sound panel ---------- */
+.soundpanel {
+  position: fixed; z-index: 80; width: min(290px, calc(100vw - 20px));
+  display: grid; gap: .7rem; padding: .9rem 1rem 1rem;
+  border-radius: 18px; border: 1px solid var(--panel-line);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--panel-solid) 94%, #fff 6%), var(--panel-solid));
+  box-shadow: var(--shadow-2); color: var(--text);
+}
+.soundpanel[hidden] { display: none; }
+.soundpanel::before {
+  content: ""; position: absolute; top: -7px; left: calc(var(--arrow, 50%) - 7px);
+  width: 14px; height: 14px; rotate: 45deg;
+  background: color-mix(in srgb, var(--panel-solid) 94%, #fff 6%);
+  border-left: 1px solid var(--panel-line); border-top: 1px solid var(--panel-line);
+}
+.soundpanel__title { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.soundpanel__credit { font-size: .68rem; color: var(--muted); line-height: 1.35; }
+.soundpanel__mute { width: 100%; }
+.soundpanel.is-muted .slider { opacity: .45; }
+.slider { display: grid; grid-template-columns: 4.2rem 1fr 2.8rem; align-items: center; gap: .6rem; font-size: .88rem; font-weight: 600; }
+.slider__val { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); text-align: right; }
+.slider input {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; cursor: pointer;
+  background: linear-gradient(90deg, var(--ice) 0 var(--fill, 50%), rgba(143, 220, 255, .16) var(--fill, 50%) 100%);
+}
+.slider input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #cdefff 45%, #7cc8f5); border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+}
+.slider input::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #cdefff 45%, #7cc8f5); border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+}
+.slider input:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+[data-theme="day"] .slider input { background: linear-gradient(90deg, #3f97e0 0 var(--fill, 50%), rgba(31, 68, 121, .14) var(--fill, 50%) 100%); }

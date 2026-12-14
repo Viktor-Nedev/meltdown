@@ -17,7 +17,6 @@
     "icons/icon-stats.webp",
     "icons/icon-sun.webp",
     "props/btn-snowcap.webp",
-    "props/ceiling-icicles.webp",
     "props/ice-calendar.webp",
     "props/icicle-large.webp",
     "props/icicle-medium.webp",
@@ -32,11 +31,8 @@
     "props/mel-worried.webp",
     "props/puddle.webp",
     "props/trophy.webp",
-    "scene/glacier-far.webp",
-    "scene/ice-cliffs.webp",
     "scene/sky-warm.webp",
     "scene/sky.webp",
-    "scene/snow-ground.webp",
     "textures/frost-texture.webp",
     "textures/ice-tile.webp"
   ]

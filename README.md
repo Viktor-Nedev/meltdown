@@ -91,7 +91,9 @@ src/ui/tree.js         melt-tree SVG
 src/ui/dialogs.js      how-to demo, stats, archive calendar, melt tree, day report
 src/ui/title.js        title screen, logo, day card
 src/ui/scene.js        procedural glacier scene, snow, heat
-src/ui/audio.js        synthesized sound effects (WebAudio, no files)
+src/ui/audio.js        synthesized sound effects (WebAudio) + the looping music track
+src/ui/meltwipe.js     "The Big Melt": the liquid transition from the title into a game
+src/ui/lettermelt.js   the canvas melt of one letter: heat, slump, meltwater, the drop
 tools/generate.py      puzzle generator + validator
 tests/engine.test.mjs  JS ↔ Python agreement on all 1200 puzzles
 docs/world-bible.md    the art direction
@@ -100,5 +102,6 @@ docs/world-bible.md    the art direction
 ## Credits
 
 Word lists: SCOWL by Kevin Atkinson, via `wordlist-english`. Fonts: Titan One, Outfit and
-Space Mono (SIL OFL). Animation: GSAP. Everything else, including the code, the scene and the
-sounds, was made for this project.
+Space Mono (SIL OFL). Animation: GSAP. Music: "Go to the Picnic" by Loyalty Freak Music
+(public domain, CC0, via the Free Music Archive). Everything else, including the code, the scene
+and the sound effects, was made for this project.
