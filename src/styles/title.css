@@ -263,3 +263,12 @@
   transform-origin: var(--x, 50%) var(--y, 70%);
   mix-blend-mode: screen;
 }
+
+/* day theme: readable accents on the light card */
+[data-theme="day"] .forecast[data-level="1"] .forecast__name, [data-theme="day"] .forecast[data-level="2"] .forecast__name, [data-theme="day"] .forecast[data-level="3"] .forecast__name { color: #1c7fc9; }
+[data-theme="day"] .forecast__bar i.on { background: linear-gradient(180deg, #ffb547, #3f97e0); }
+[data-theme="day"] .forecast__bar i.on:nth-child(n+5) { background: linear-gradient(180deg, #e8492c, #ffb547); }
+[data-theme="day"] .mini.is-won { border-color: rgba(15, 154, 108, .45); }
+[data-theme="day"] .mini.is-won .mini__state { background: rgba(15, 154, 108, .12); color: #0f7a57; }
+[data-theme="day"] .mini.is-playing .mini__state { background: rgba(255, 170, 60, .2); color: #a35400; }
+[data-theme="day"] .daycard__meta b, [data-theme="day"] [data-streak] b { color: #b25f00; }

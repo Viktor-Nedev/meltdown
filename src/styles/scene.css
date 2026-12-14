@@ -91,3 +91,12 @@
 [data-theme="day"] .scene__stars, [data-theme="day"] .scene__aurora { display: none; }
 [data-theme="day"] .scene__sky .art { filter: brightness(1.45) saturate(.75); } /* until a painted noon sky is installed */
 [data-theme="day"] .scene__dim { background: linear-gradient(180deg, rgba(230, 246, 255, .5), rgba(230, 246, 255, .15) 40%, rgba(230, 246, 255, .45)); }
+
+/* noon sky drawn in CSS until a painted sky-day.webp is installed (the image covers it) */
+[data-theme="day"] .scene__sky-day {
+  background:
+    radial-gradient(40% 30% at 78% 12%, rgba(255, 250, 220, .9), rgba(255, 240, 190, .35) 45%, transparent 70%),
+    radial-gradient(70% 40% at 20% 30%, rgba(255, 255, 255, .45), transparent 70%),
+    linear-gradient(180deg, #4ea4e6 0%, #86c8f4 38%, #c4e7fc 70%, #eaf8ff 100%);
+  opacity: .9;
+}
