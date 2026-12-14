@@ -6,6 +6,7 @@ import { shareText, share } from '../game/share.js';
 import { renderTree } from './tree.js';
 import { sfx } from './audio.js';
 import { artImg } from '../modules/art.js';
+import { drawStoryCard, shareStoryCard } from './storycard.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -141,6 +142,7 @@ export function openStats({ lex, puzzles, cal }) {
   const pctAvg = all.length ? Math.round((all.reduce((a, x) => a + x.ice.score / x.ice.max, 0) / all.length) * 100) : 0;
 
   $('[data-stats]', d).innerHTML = `
+    <div class="stats__main">
     <div class="stat-grid">
       <p><b>${played}</b><span>days played</span></p>
       <p><b>${current}</b><span>current streak</span></p>
@@ -149,10 +151,13 @@ export function openStats({ lex, puzzles, cal }) {
       <p><b>${points}</b><span>total points</span></p>
       <p><b>${perfect}</b><span>perfect ${artImg('props/trophy.webp', 'stat__trophy') || '🏆'}</span></p>
     </div>
+    <h3 class="stats__h">Personal bests <small>average ${pctAvg}% of the max score</small></h3>
+    <ul class="bests">${SIZE_NAMES.map((s, i) => `<li><span>${'🧊'.repeat(i + 1)}</span><em>${s}</em><b>${bestBy[i]}</b></li>`).join('')}</ul>
+    </div>
+    <div class="stats__side">
     <h3 class="stats__h">How deep you melt <small>letters left above the core · ${all.length} icicles</small></h3>
     <ul class="histo">${buckets.map((b) => `<li class="${b.today ? 'is-today' : ''}"><span>${b.label}</span><i style="--w:${b.count / top}"><b>${b.count}</b></i></li>`).join('')}</ul>
-    <h3 class="stats__h">Personal bests <small>average ${pctAvg}% of the max score</small></h3>
-    <ul class="bests">${SIZE_NAMES.map((s, i) => `<li><span>${'🧊'.repeat(i + 1)} ${s}</span><b>${bestBy[i]}</b></li>`).join('')}</ul>
+    </div>
     ${all.length ? '' : '<p class="sheet__note">Melt your first icicle to start the record.</p>'}`;
   if (!reduced()) gsap.from(d.querySelectorAll('.histo i'), { scaleX: 0, transformOrigin: '0 50%', duration: 0.8, stagger: 0.06, ease: 'power3.out', delay: 0.15 });
 }
@@ -208,17 +213,38 @@ export function openSummary({ cal, dayNo, icicles }) {
     <div class="summary__total"><b data-total>0</b><span>/ ${max} points</span></div>
     <ul class="summary__rows">${icicles.map((x, i) => `
       <li class="${x.won ? 'is-won' : ''}"><span>${'🧊'.repeat(i + 1)}</span><span class="summary__word">${x.start.toUpperCase()} → ${x.word.toUpperCase()}</span><span>${x.score}/${x.max}</span></li>`).join('')}</ul>
-    <pre class="share-card" aria-label="Share preview">${text}</pre>
-    <button class="btn btn--sun btn--xl" data-share>Share the melt</button>
+    <div class="summary__share">
+      <button class="summary__story" data-story-preview aria-label="Open your story card"><span>making your card…</span></button>
+      <div class="summary__share-actions">
+        <button class="btn btn--sun" data-share-img disabled>Share image</button>
+        <button class="chipbtn" data-share>Copy text</button>
+        <p class="summary__hint">A story-sized card, no spoilers.</p>
+      </div>
+    </div>
     <p class="summary__meta">${live ? `🔥 Streak: <b>${current}</b> day${current === 1 ? '' : 's'} · ` : 'Archive day · '}next freeze in <time data-next>${formatCountdown(msToMidnight())}</time></p>`;
   const totalEl = $('[data-total]', d);
   const o = { v: 0 };
   gsap.to(o, { v: total, duration: reduced() ? 0 : 1.2, ease: 'power2.out', onUpdate: () => { totalEl.textContent = Math.round(o.v); } });
   $('[data-share]', d).onclick = async (e) => {
+    const btn = e.currentTarget;
     const r = await share(text);
     sfx.tick();
-    e.currentTarget.textContent = r === 'copied' ? 'Copied to clipboard ✓' : r === 'shared' ? 'Shared ✓' : r === 'failed' ? 'Copy failed — select the text above' : 'Share the melt';
+    btn.textContent = r === 'copied' ? 'Copied ✓' : r === 'shared' ? 'Shared ✓' : r === 'failed' ? 'Copy failed' : 'Copy text';
   };
+  // the story card is drawn in the background; the preview opens the full picture
+  const shareImg = $('[data-share-img]', d);
+  const preview = $('[data-story-preview]', d);
+  drawStoryCard({ dayNo, dateLabel: cal.label(dayNo), forecast: cal.forecast(dayNo)?.name, icicles, streak: live ? current : 0 }).then((card) => {
+    const url = card.toDataURL('image/png');
+    preview.innerHTML = `<img src="${url}" alt="Your Meltdown #${dayNo} story card" />`;
+    preview.onclick = () => window.open()?.document.write(`<title>Meltdown #${dayNo}</title><body style="margin:0;background:#050b1c;display:grid;place-items:center;min-height:100vh"><img src="${url}" style="max-height:100vh;max-width:100%"></body>`);
+    shareImg.disabled = false;
+    shareImg.onclick = async () => {
+      const r = await shareStoryCard(card, { dayNo, text });
+      sfx.tick();
+      shareImg.textContent = r === 'shared' ? 'Shared ✓' : r === 'saved' ? 'Saved ✓' : r === 'failed' ? 'Try again' : 'Share image';
+    };
+  }).catch(() => { preview.hidden = true; shareImg.hidden = true; });
   clearInterval(countdownTimer);
   countdownTimer = setInterval(() => {
     const t = $('[data-next]', d);

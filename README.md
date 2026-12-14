@@ -3,6 +3,8 @@
 A daily word game made for **Meltdown Hacks 2026**. Three words hang from a glacier ledge as icicles.
 Melt them one letter at a time. Whatever is left must still be a real word, and letters never move.
 
+**Play it: <https://meltdown-ecru.vercel.app>**
+
 ```
 STRING → STING → SING → SIN → IN → I
 ```
@@ -35,11 +37,12 @@ npm test           # replays all 1200 puzzles through the JS engine against the 
 
 Useful URLs while testing: `?day=12` opens day #12 from the archive, and `#play` skips the title screen.
 
-## Deploy (Netlify)
+## Deploy
 
-`netlify.toml` is included: connect the repository (build `npm run build`, publish `dist`), or run
-`npm run build` and drag `dist/` onto <https://app.netlify.com/drop>. On Netlify the social preview
-image gets an absolute URL automatically. Elsewhere, set `SITE_URL=https://your.site` when building.
+The live game runs on Vercel at <https://meltdown-ecru.vercel.app>: import the repository, Vercel
+detects Vite (build `npm run build`, output `dist`). The social preview image uses that address by
+default; set `SITE_URL=https://your.site` when building for another host. `netlify.toml` is also
+included if you would rather deploy on Netlify.
 
 ## How the puzzles are made
 

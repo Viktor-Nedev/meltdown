@@ -1,4 +1,5 @@
 import { meltTile } from './lettermelt.js';
+import { crackTile } from './crack.js';
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { Icicle, RULES } from '../game/engine.js';
@@ -471,6 +472,7 @@ export class Board {
     if (tips < 3) store.settings.set('missTips', tips + 1);
     const tile = this.el.icicle.querySelector(`.tile[data-i="${i}"]`) ?? this.el.icicle;
     if (!reduced()) {
+      if (tile.classList.contains('tile')) { crackTile(tile); sfx.crack(); }
       gsap.fromTo(tile, { x: 0 }, { keyframes: { x: [-9, 8, -6, 5, -2, 0] }, duration: 0.45, ease: 'power1.out' });
       this.steam(tile);
       gsap.fromTo('.stage', { '--flash': 0.55 }, { '--flash': 0, duration: 0.8, ease: 'power2.out' });

@@ -99,6 +99,14 @@ export const sfx = {
       tone({ freq: f * 2, dur: 0.5, gain: 0.04, at: k * 0.11 + 0.01 });
     });
   },
+  fanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5, 1568];
+    notes.forEach((f, k) => {
+      tone({ freq: f, type: 'triangle', dur: 0.5, gain: 0.13, at: k * 0.12 });
+      tone({ freq: f * 2, dur: 0.35, gain: 0.035, at: k * 0.12 + 0.01 });
+    });
+    [2093, 2637, 3136, 4186].forEach((f, k) => tone({ freq: f, dur: 1.2, gain: 0.05, at: 1 + k * 0.08 }));
+  },
   stuck() { [392, 349.2, 311.1].forEach((f, k) => tone({ freq: f, type: 'triangle', dur: 0.35, gain: 0.13, at: k * 0.16 })); },
   meltdown() {
     tone({ freq: 440, to: 55, type: 'sawtooth', dur: 1.2, gain: 0.12 });
@@ -114,6 +122,8 @@ let el = null;
 let musicVol = 0.4;
 let started = false;
 let fade = null;
+let ducked = false;
+let duckTimer = 0;
 
 function fadeTo(target, ms, then) {
   clearInterval(fade);
@@ -135,8 +145,16 @@ export const music = {
   },
   setVolume(v) {
     musicVol = v;
-    if (el && !el.paused && musicVol > 0.001) { clearInterval(fade); el.volume = level(); }
+    if (el && !el.paused && musicVol > 0.001) { clearInterval(fade); el.volume = level() * (ducked ? 0.18 : 1); }
     music.sync();
+  },
+  /** Dip the music for a moment (a fanfare plays over it), then bring it back. */
+  duck(ms = 3500) {
+    if (!el || el.paused) return;
+    ducked = true;
+    fadeTo(level() * 0.18, 350);
+    clearTimeout(duckTimer);
+    duckTimer = setTimeout(() => { ducked = false; if (el && !el.paused) fadeTo(level(), 1600); }, ms);
   },
   sync() {
     const want = started && enabled && musicVol > 0.001 && !document.hidden;
@@ -151,7 +169,7 @@ export const music = {
         el.volume = 0;
         el.play().then(() => fadeTo(level(), 1800)).catch(() => {});
       } else {
-        fadeTo(level(), 400); // also cancels a fade-out that was on its way to pausing
+        fadeTo(level() * (ducked ? 0.18 : 1), 400); // also cancels a fade-out that was on its way to pausing
       }
     } else if (el && !el.paused) {
       fadeTo(0, 400, () => el.pause());

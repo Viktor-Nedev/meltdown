@@ -18,6 +18,8 @@ import * as store from './game/store.js';
 import { drawFallbacks, drawMascot, initParticles, setHeat } from './ui/scene.js';
 import { buildLogo, fillDayCard, startCountdown, introTitle, toGame, toTitle } from './ui/title.js';
 import { Board } from './ui/board.js';
+import { dayFinale } from './ui/finale.js';
+import { openPractice } from './ui/practice.js';
 import { initDialogs, openHowTo, openStats, openArchive, openTree, openSummary } from './ui/dialogs.js';
 import { sfx, music } from './ui/audio.js';
 
@@ -77,7 +79,10 @@ runPreloader(ready, { reduced }).then(async () => {
     events: {
       openTree: (ice, i) => openTree(lex, ice, i),
       onIcicleDone: () => fillDayCard({ cal, puzzles, lex }),
-      onDayDone: () => openSummary({ cal, dayNo: board.day, icicles: board.icicles }),
+      onDayDone: () => dayFinale({
+        fulls: board.icicles.filter((x) => x.won).length,
+        total: board.icicles.reduce((a, x) => a + x.score, 0),
+      }).then(() => openSummary({ cal, dayNo: board.day, icicles: board.icicles })),
       openSummary: () => openSummary({ cal, dayNo: board.day, icicles: board.icicles }),
     },
   });
@@ -105,7 +110,8 @@ function play(n) {
   if (!store.settings.get('tutorialSeen')) {
     store.settings.set('tutorialSeen', true);
     go();
-    setTimeout(() => openHowTo(game.puzzles.values), reduced ? 0 : 900);
+    // after the Big Melt has drained away, a one-word practice instead of a wall of rules
+    setTimeout(() => openPractice({ lex: game.lex, values: game.puzzles.values }), reduced ? 0 : 2500);
     return;
   }
   go();

@@ -3,7 +3,7 @@
 //   🧊 6→1 💧48 ✅🏆
 //   🧊🧊 7→2 💧72 ❄️
 //   🧊🧊🧊 9→7 💧61 🔥
-const URL = 'https://meltdownhacks.netlify.app';
+const URL = 'https://meltdown-ecru.vercel.app';
 
 export function shareText(dayNo, icicles, { url = location?.origin ?? URL } = {}) {
   const peak = Math.max(0, ...icicles.filter(Boolean).map((ice) => ice.peakHeat));

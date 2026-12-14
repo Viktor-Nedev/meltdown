@@ -9,6 +9,8 @@
 The theme was *meltdown*, so the word itself had to melt. Ice loses one drop at a time and never
 rearranges itself. That gave us one rule: take one letter away, and the rest must still be a word.
 
+**Play it:** https://meltdown-ecru.vercel.app
+
 ## What it does
 
 Every day three icicles hang from a glacier ledge: a small (5–6 letters), a medium (7) and a large
@@ -60,4 +62,4 @@ A global "% of players found this path" view, a hard mode with no cracks, and mo
 
 ## Built with
 
-javascript · vite · gsap · python · svg · css · webaudio · netlify
+javascript · vite · gsap · python · svg · css · canvas · webaudio · vercel

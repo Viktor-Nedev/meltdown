@@ -498,3 +498,33 @@
 .tab[data-state="playing"] .tab__ice--art { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05); }
 .tab[data-state="won"] .tab__ice--art { filter: hue-rotate(-45deg) saturate(1.6); }
 .lettermelt { position: fixed; z-index: 60; pointer-events: none; }
+
+/* ---------- a wrong melt cracks the ice ---------- */
+.tile__block::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 55%, rgba(255, 150, 70, .75), rgba(255, 90, 40, .25) 60%, transparent 80%);
+  opacity: var(--hot, 0); mix-blend-mode: screen;
+}
+.crack { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.shard {
+  position: fixed; z-index: 66; pointer-events: none;
+  width: calc(9px * var(--s, 1)); height: calc(6px * var(--s, 1)); margin: -3px 0 0 -4px;
+  clip-path: polygon(0 40%, 60% 0, 100% 70%, 35% 100%);
+  background: linear-gradient(150deg, #ffffff, #bfe9ff 50%, #6cb8ee);
+}
+
+/* ---------- end of the day ---------- */
+.finale { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 95; pointer-events: none; }
+.finale__banner {
+  position: fixed; left: 50%; top: 38%; z-index: 96; translate: -50% -50%; pointer-events: none;
+  display: grid; justify-items: center; gap: .2rem; text-align: center;
+  padding: 1.1rem 2rem 1.2rem; border-radius: 24px;
+  background: linear-gradient(180deg, rgba(10, 30, 70, .82), rgba(6, 18, 44, .88));
+  border: 1px solid rgba(191, 233, 255, .5);
+  box-shadow: 0 0 0 6px rgba(191, 233, 255, .08), 0 30px 60px -20px rgba(0, 0, 0, .7), 0 0 60px rgba(143, 220, 255, .35);
+  backdrop-filter: blur(6px);
+}
+.finale__kicker { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ice); }
+.finale__title { font-family: var(--font-display); font-size: clamp(1.7rem, 6vw, 2.8rem); line-height: 1.05; color: #fff; text-shadow: 0 4px 0 rgba(8, 30, 80, .5); white-space: nowrap; }
+.finale__score { font-size: 1rem; color: var(--muted); }
+.finale__score b { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; color: var(--sun-ink); }

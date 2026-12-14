@@ -9,6 +9,7 @@
   <meta property="og:title" content="Meltdown — the daily word that melts" />
   <meta property="og:description" content="Melt one letter at a time. What's left must still be a word. Three new icicles every day." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://meltdown-ecru.vercel.app/" />
   <meta property="og:image" content="/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -225,6 +226,24 @@
       <h2 class="sheet__title" id="tree-title" data-tree-title>Every way down</h2>
       <p class="tree-legend"><span class="lg lg--you">your route</span><span class="lg lg--best">best score</span><span class="lg lg--core">reaches the core</span><span class="lg lg--dead">dead end</span></p>
       <div class="tree" data-tree></div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="dlg-practice" aria-labelledby="practice-title">
+    <div class="sheet__inner practice">
+      <button class="sheet__close" data-close aria-label="Close"><span class="glyph">×</span><img class="art icon-art" data-art="icons/icon-close.webp" alt="" /></button>
+      <p class="eyebrow">Quick practice · 30 seconds</p>
+      <h2 class="sheet__title" id="practice-title" data-p-title>Melt STRING down to one letter</h2>
+      <p class="practice__say" data-p-say aria-live="polite"></p>
+      <div class="demo practice__stage">
+        <div class="demo__icicle practice__ice" data-p-ice></div>
+        <ul class="demo__puddle" data-p-puddle aria-label="Puddle"></ul>
+        <div class="practice__meters"><span class="practice__heat" data-p-heat>0°</span><span class="practice__score" data-p-score>0 pts</span></div>
+      </div>
+      <div class="practice__actions">
+        <button class="link" data-p-skip>Skip practice</button>
+        <button class="btn btn--sun" data-p-go hidden>Play today's melt</button>
+      </div>
     </div>
   </dialog>
 
