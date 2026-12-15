@@ -100,6 +100,7 @@ src/ui/lettermelt.js   the canvas melt of one letter: heat, slump, meltwater, th
 tools/generate.py      puzzle generator + validator
 tests/engine.test.mjs  JS ↔ Python agreement on all 1200 puzzles
 docs/world-bible.md    the art direction
+trailer/               the 60-second launch trailer (Remotion, real captured gameplay) — see trailer/README.md
 ```
 
 ## Credits

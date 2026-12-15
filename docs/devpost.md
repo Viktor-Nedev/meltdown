@@ -46,6 +46,9 @@ Every day three icicles hang from a glacier ledge: a small (5–6 letters), a me
 - **Design:** one world, the glacier cave, where every UI piece is an object in it. The thermometer
   is the mistake counter, the puddle is the score, a depth gauge is the goal, and a crack in the
   ledge is the hint.
+- **Trailer:** made in code with Remotion. The real game is driven in headless Chrome on a virtual
+  clock, so every frame of the gameplay footage is perfectly smooth; every cut, caption and sound effect
+  is placed on the music's beat grid, and the sound effects are synthesized in Python.
 
 ## Challenges
 
@@ -62,4 +65,4 @@ A global "% of players found this path" view, a hard mode with no cracks, and mo
 
 ## Built with
 
-javascript · vite · gsap · python · svg · css · canvas · webaudio · vercel
+javascript · vite · gsap · python · svg · css · canvas · webaudio · vercel · remotion
