@@ -8,6 +8,8 @@ const B0 = 56;
 const L = (b: number) => fb(b) - fb(B0);
 export const BOIL = L(58.5); // 100°: MELTDOWN!
 export const HUSH = L(60); // the music drops out
+/** frames the hot frame takes to drain away into the hush */
+export const MELT = 14;
 export const DROP_FALL = L(63.25);
 export const DROP_LAND = L(64);
 const WORD = 'MELTDOWN';
@@ -21,11 +23,13 @@ export const Tension: React.FC = () => {
   const deg = Math.round(iv(f, [0, BOIL], [40, 100], ease.in));
   const slam = iv(f, [BOIL, BOIL + 6], [0, 1], ease.out);
   const blown = iv(f, [BOIL, BOIL + 7], [0, 1], ease.out);
-  const hush = f >= HUSH;
+  // the heat drains away: from just before the hush the hot frame pours off the screen,
+  // top first, uncovering the icy cave underneath while MELTDOWN! melts down with it
+  const drain = iv(f, [HUSH - 4, HUSH + MELT], [0, 1], ease.in);
+  const edge = drain * 130 - 15;
 
-  if (!hush) {
-    return (
-      <AbsoluteFill>
+  const hot = f < HUSH + MELT && (
+      <AbsoluteFill style={{ WebkitMaskImage: drain > 0 ? `linear-gradient(to bottom, transparent ${edge}%, black ${edge + 15}%)` : undefined }}>
         <AbsoluteFill style={{ translate: `${Math.sin(f * 2.3) * quake + sh.x}px ${Math.cos(f * 1.7) * quake + sh.y}px` }}>
           <Cave warm={heat} dim={0.35} zoom={[1.05, 1.18]} from={0} to={BOIL} />
           <AbsoluteFill style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 100%, rgba(255,90,30,.8), transparent 70%)', opacity: heat }} />
@@ -67,14 +71,14 @@ export const Tension: React.FC = () => {
         <Kinetic text="TOO MANY MISSES" from={1} to={L(57.3)} size={100} y={140} exit="cut" stagger={0.7} />
         <Kinetic text="AND IT'S A…" from={L(57.35)} to={BOIL - 1} size={100} y={140} exit="cut" stagger={0.7} hot={['AND', "IT'S", 'A…']} />
         {f >= BOIL && (
-          <div style={{ position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center', fontFamily: DISPLAY, fontSize: 210, color: '#fff', scale: String(2.4 - slam * 1.4 + iv(f, [BOIL + 6, HUSH], [0, 0.08])), opacity: iv(f, [BOIL, BOIL + 2], [0, 1]), translate: `${sh.x * 0.6}px ${sh.y * 0.6}px`, textShadow: '0 12px 0 rgba(120,20,0,.75), 0 0 60px rgba(255,120,40,1), 0 0 140px rgba(255,60,20,.9)', letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>MELTDOWN!</div>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center', fontFamily: DISPLAY, fontSize: 210, color: '#fff', scale: `${2.4 - slam * 1.4 + iv(f, [BOIL + 6, HUSH], [0, 0.08])} ${2.4 - slam * 1.4 + iv(f, [BOIL + 6, HUSH], [0, 0.08]) + drain * 1.3}`, transformOrigin: '50% 0%', opacity: iv(f, [BOIL, BOIL + 2], [0, 1]), translate: `${sh.x * 0.6}px ${sh.y * 0.6 + drain * 240}px`, filter: drain > 0 ? `blur(${drain * 10}px)` : undefined, textShadow: '0 12px 0 rgba(120,20,0,.75), 0 0 60px rgba(255,120,40,1), 0 0 140px rgba(255,60,20,.9)', letterSpacing: '0.02em', whiteSpace: 'nowrap' }}>MELTDOWN!</div>
         )}
         <Flash at={BOIL} dur={8} color="#ff7040" peak={0.85} />
         <Vignette strength={0.7} color="60,0,0" />
         <Grain />
       </AbsoluteFill>
-    );
-  }
+  );
+  if (f < HUSH - 4) return <AbsoluteFill>{hot}</AbsoluteFill>;
 
   // the hush: one icicle, one drop
   const t = f - HUSH;
@@ -84,8 +88,8 @@ export const Tension: React.FC = () => {
   const push = iv(t, [0, DROP_LAND - HUSH], [1, 1.18]);
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      <AbsoluteFill style={{ scale: String(push), opacity: iv(t, [0, 10], [0, 1]) }}>
-        <Cave dim={0.92} zoom={[1.2, 1.25]} from={0} to={96} />
+      <AbsoluteFill style={{ scale: String(push) }}>
+        <Cave dim={0.8} zoom={[1.2, 1.25]} from={0} to={96} />
         <Img src={art('icicle-large.webp')} style={{ position: 'absolute', left: W / 2 - 80, top: -40, height: 520, filter: 'drop-shadow(0 0 40px rgba(140,210,255,.55))' }} />
         <div style={{ position: 'absolute', left: W / 2 - 13, top: f < DROP_FALL ? tipY : dropY, width: 26, height: 34 * (f < DROP_FALL ? swell : 1.3), borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: 'radial-gradient(circle at 35% 30%, #fff, #bfe9ff 45%, #5fb4ee)', boxShadow: '0 0 30px rgba(170,225,255,1)', scale: String(f < DROP_FALL ? swell : 1) }} />
       </AbsoluteFill>
@@ -94,6 +98,7 @@ export const Tension: React.FC = () => {
       <div style={{ position: 'absolute', left: 0, right: 0, top: 960, textAlign: 'center', fontFamily: MONO, fontSize: 26, letterSpacing: '0.4em', color: 'rgba(200,230,255,.5)', opacity: iv(t, [20, 40], [0, 1]) }}>ONE DAILY PUZZLE · THREE ICICLES</div>
       <Vignette strength={0.9} />
       <Grain opacity={0.1} />
+      {hot}
     </AbsoluteFill>
   );
 };

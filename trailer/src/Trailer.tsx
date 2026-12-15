@@ -9,7 +9,7 @@ import { ENDCARD, Finale, MIDNIGHT, STINGER, TICKS } from './scenes/Finale';
 import { Gameplay, MELT_COMMITS, PLAY_A } from './scenes/Gameplay';
 import { LOGO_LAND, LogoSlam } from './scenes/LogoSlam';
 import { CRACKS_AT, Stakes } from './scenes/Stakes';
-import { BOIL, DROP_LAND, HUSH, Tension } from './scenes/Tension';
+import { BOIL, DROP_LAND, HUSH, MELT, Tension } from './scenes/Tension';
 import { CELEBRATE, MELTS, TheRule } from './scenes/TheRule';
 import { fb, sec } from './timing';
 
@@ -71,11 +71,13 @@ const CUES: Cue[] = [
   { at: FEAT + CUTS[1] + 4, sfx: 'sparkle', vol: 0.45 },
   { at: FEAT + CUTS[3] + 4, sfx: 'pop', vol: 0.5 },
   // tension
-  // smash to silence: everything from the boil stops dead on the hush
-  { at: TENS, sfx: 'heat-rise', vol: 0.7, len: HUSH },
-  { at: TENS + 22, sfx: 'sizzle', vol: 0.4, len: HUSH - 22 },
-  { at: TENS + BOIL, sfx: 'boom', vol: 0.85, len: HUSH - BOIL },
-  { at: TENS + BOIL, sfx: 'crack', vol: 0.8, len: HUSH - BOIL },
+  // everything from the boil drains away with the picture as it melts into the hush
+  { at: TENS, sfx: 'heat-rise', vol: 0.7, len: HUSH + MELT },
+  { at: TENS + 22, sfx: 'sizzle', vol: 0.4, len: HUSH + MELT - 22 },
+  { at: TENS + BOIL, sfx: 'boom', vol: 0.85, len: HUSH + MELT - BOIL },
+  { at: TENS + BOIL, sfx: 'crack', vol: 0.8, len: HUSH + MELT - BOIL },
+  { at: TENS + HUSH - 4, sfx: 'drip-echo', vol: 0.9 },
+  { at: TENS + HUSH - 4, sfx: 'freeze', vol: 0.45 },
   { at: TENS + HUSH, sfx: 'drone', vol: 0.45, len: DROP_LAND - HUSH },
   { at: fb(61), sfx: 'thump', vol: 0.85 },
   { at: fb(62.5), sfx: 'thump', vol: 0.85 },
@@ -101,10 +103,10 @@ const MUSIC_VOL = 0.8;
 /** every effect goes through this, so the hits sit on the music instead of clipping it */
 const SFX_GAIN = 0.6;
 const A_FROM = fb(0);
-const A_TO = TENS + HUSH;
+const A_TO = TENS + HUSH + MELT;
 const B_FROM = TENS + DROP_LAND;
 const clampAll = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
-const volA = (f: number) => MUSIC_VOL * interpolate(f, [0, 2, A_TO - A_FROM - 2, A_TO - A_FROM], [0.6, 1, 1, 0], clampAll);
+const volA = (f: number) => MUSIC_VOL * interpolate(f, [0, 2, A_TO - A_FROM - 2, A_TO - A_FROM], [0.6, 1, 1, 0], clampAll) * interpolate(f, [A_TO - A_FROM - MELT - 4, A_TO - A_FROM], [1, 0], clampAll);
 const volB = (f: number) => MUSIC_VOL * interpolate(f, [0, END - B_FROM - 20, END - B_FROM], [1, 1, 0], clampAll);
 
 const Soundtrack: React.FC = () => (
@@ -117,7 +119,7 @@ const Soundtrack: React.FC = () => (
     </Sequence>
     {CUES.map((c, i) => (
       <Sequence key={i} name={c.sfx} from={c.at} durationInFrames={c.len ?? Math.min(sec(6), END - c.at)}>
-        <Audio src={staticFile(`sfx/${c.sfx}.wav`)} volume={(c.vol ?? 1) * SFX_GAIN} />
+        <Audio src={staticFile(`sfx/${c.sfx}.wav`)} volume={(fr) => (c.vol ?? 1) * SFX_GAIN * (c.len ? interpolate(fr, [c.len - 12, c.len], [1, 0], clampAll) : 1)} />
       </Sequence>
     ))}
   </>
