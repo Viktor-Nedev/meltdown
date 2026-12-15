@@ -99,6 +99,9 @@ const EndCard: React.FC = () => {
           <div style={{ position: 'absolute', left: 0, right: 0, top: 950, textAlign: 'center', fontFamily: MONO, fontSize: 24, color: 'rgba(200,225,255,.65)', opacity: small, letterSpacing: '0.2em' }}>
             MADE FOR MELTDOWN HACKS 2026
           </div>
+          <div style={{ position: 'absolute', left: 40, bottom: 24, fontFamily: BODY, fontSize: 18, color: 'rgba(200,225,255,.45)', opacity: small }}>
+            Music: “Call to Adventure” Kevin MacLeod (incompetech.com) · CC BY 4.0
+          </div>
         </AbsoluteFill>
         <Img src={art('mel-happy.webp')} style={{ position: 'absolute', right: 60, bottom: -20, height: 430, translate: `${(1 - mel) * 500}px 0`, rotate: `${Math.sin(f / 9) * 3}deg`, transformOrigin: '50% 100%', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.6))' }} />
       </AbsoluteFill>

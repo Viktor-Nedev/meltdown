@@ -107,5 +107,6 @@ trailer/               the 60-second launch trailer (Remotion, real captured gam
 
 Word lists: SCOWL by Kevin Atkinson, via `wordlist-english`. Fonts: Titan One, Outfit and
 Space Mono (SIL OFL). Animation: GSAP. Music: "Go to the Picnic" by Loyalty Freak Music
-(public domain, CC0, via the Free Music Archive). Everything else, including the code, the scene
+(public domain, CC0, via the Free Music Archive). Trailer music: "Call to Adventure" by Kevin
+MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. Everything else, including the code, the scene
 and the sound effects, was made for this project.

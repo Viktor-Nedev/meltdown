@@ -32,6 +32,7 @@
   "scripts": {
     "dev": "remotion studio",
     "assets": "node scripts/assets.mjs",
+    "music": "node scripts/music.mjs",
     "sfx": "python audio/make_sfx.py",
     "capture": "node capture/capture.mjs",
     "stills": "node scripts/stills.mjs",

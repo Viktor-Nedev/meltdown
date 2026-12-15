@@ -48,7 +48,8 @@ Every day three icicles hang from a glacier ledge: a small (5–6 letters), a me
   ledge is the hint.
 - **Trailer:** made in code with Remotion. The real game is driven in headless Chrome on a virtual
   clock, so every frame of the gameplay footage is perfectly smooth; every cut, caption and sound effect
-  is placed on the music's beat grid, and the sound effects are synthesized in Python.
+  is placed on the music's beat grid, and the sound effects are synthesized in Python. Trailer music:
+  "Call to Adventure" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0.
 
 ## Challenges
 

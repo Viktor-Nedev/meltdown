@@ -2,14 +2,18 @@
 
 A 60-second trailer for [Meltdown](https://meltdown-ecru.vercel.app), built in code with
 [Remotion](https://www.remotion.dev). Every shot of the game is real gameplay, recorded frame by frame
-from the actual build. The music is the game's own track, "Go to the Picnic" by Loyalty Freak Music
-(public domain, CC0), and every sound effect is synthesized by `audio/make_sfx.py`.
+from the actual build. Every sound effect is synthesized by `audio/make_sfx.py`.
+
+Music: "Call to Adventure" by Kevin MacLeod ([incompetech.com](https://incompetech.com)),
+licensed under [Creative Commons: By Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+The track is cut into two pieces and time-stretched (pitch kept) onto the trailer's beat grid.
 
 ## Make it
 
 ```bash
 npm install
-npm run assets              # copies the game's art and music and the fonts into public/
+npm run assets              # copies the game's art and the fonts into public/
+npm run music               # downloads the music and cuts it onto the beat grid (needs ffmpeg)
 npm run sfx                 # writes public/sfx/*.wav (needs python, numpy, scipy)
 # in the game folder: npx vite --port 5180 --strictPort
 npm run capture             # records public/footage/*.mp4 from the running game (needs ffmpeg)

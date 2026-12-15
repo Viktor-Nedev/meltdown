@@ -1,4 +1,4 @@
-// Copies what the trailer borrows from the game (art, music) and the fonts into public/.
+// Copies what the trailer borrows from the game (art) and the fonts into public/.
 // Run once after `npm install`: npm run assets
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,7 +18,6 @@ for (const dir of ['scene', 'props', 'textures', 'icons']) {
     n++;
   }
 }
-copy(path.join(game, 'audio', 'music.mp3'), path.join(pub, 'audio', 'music.mp3'));
 
 const fonts = {
   '@fontsource/titan-one': ['titan-one-latin-400-normal.woff2'],
@@ -28,4 +27,4 @@ const fonts = {
 for (const [pkg, files] of Object.entries(fonts)) {
   for (const f of files) copy(path.join('node_modules', pkg, 'files', f), path.join(pub, 'fonts', f));
 }
-console.log(`copied ${n} images, the music and ${Object.values(fonts).flat().length} fonts into public/`);
+console.log(`copied ${n} images and ${Object.values(fonts).flat().length} fonts into public/`);

@@ -1,11 +1,10 @@
-// One place for the trailer's clock. The music is cut so beat 0 lands on a kick at 5.0 s,
-// and every scene starts on the beat grid of the track (93.25 bpm).
+// One place for the trailer's clock. Beat 0 (the logo slam) is at 5.0 s and every scene starts on
+// a half-time beat of the music, which scripts/music.mjs stretches to exactly this grid (93.25 bpm).
 export const FPS = 30;
 export const W = 1920;
 export const H = 1080;
 export const BEAT = 0.64343; // seconds
 export const MUSIC_START = 5.0; // trailer second where beat 0 falls
-export const MUSIC_IN = 72.768; // second in the track that plays at beat 0
 export const TOTAL_SECONDS = 60;
 
 export const sec = (s: number) => Math.round(s * FPS);
