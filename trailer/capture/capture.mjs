@@ -32,7 +32,7 @@ function chromePath() {
 
 const settings = (theme) => ({ sound: true, musicVol: 0, sfxVol: 0.8, theme, tutorialSeen: true, coach: 1 });
 
-async function open({ theme = 'night', query = '' } = {}) {
+async function open({ theme = 'night', query = '', viewport = { width: W, height: H, deviceScaleFactor: DPR } } = {}) {
   const browser = await puppeteer.launch({
     executablePath: chromePath(),
     headless: 'shell',
@@ -40,7 +40,7 @@ async function open({ theme = 'night', query = '' } = {}) {
     args: ['--hide-scrollbars', '--force-color-profile=srgb', '--autoplay-policy=no-user-gesture-required', '--font-render-hinting=none'],
   });
   const page = await browser.newPage();
-  await page.setViewport({ width: W, height: H, deviceScaleFactor: DPR });
+  await page.setViewport(viewport);
   page.on('pageerror', (e) => console.warn('  page error:', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.warn('  console:', m.text().slice(0, 200)); });
   page.on('dialog', (d) => { console.warn('  dialog:', d.message()); d.dismiss(); });
@@ -266,6 +266,64 @@ const CLIPS = {
     end(s);
     await s.browser.close();
     return s.taps;
+  },
+  // still screenshots for the repository README: node capture/capture.mjs shots
+  async shots() {
+    const dir = path.resolve(root, '..', 'docs', 'screenshots');
+    fs.mkdirSync(dir, { recursive: true });
+    const shot = async (s, name) => {
+      const { data } = await s.cdp.send('Page.captureScreenshot', { format: 'png' });
+      const raw = path.join(TMP, `${name}.png`);
+      fs.writeFileSync(raw, Buffer.from(data, 'base64'));
+      // 1600 px wide is sharp on GitHub and keeps the repository small
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-vf', 'scale=\'min(1600,iw)\':-1:flags=lanczos', path.join(dir, `${name}.png`)]);
+      fs.rmSync(raw);
+      console.log(`  → docs/screenshots/${name}.png`);
+    };
+    const closeDialogs = (s) => s.page.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+
+    const only = process.env.SHOTS; // e.g. SHOTS=mobile to retake one group
+    // night: the title, the board mid-melt, the result card and its melt tree
+    let s;
+    if (!only || only === 'night') {
+    s = await open();
+    await wait(s, 4, false);
+    await shot(s, 'title');
+    await tapEl(s, '.daycard__play', { record: false });
+    await wait(s, 4, false);
+    await melt(s, { record: false, after: 1.6 });
+    await shot(s, 'board');
+    await finishIcicle(s, { keep: 0 });
+    await wait(s, 3, false);
+    await shot(s, 'full-melt');
+    await tapEl(s, '[data-res="tree"]', { record: false });
+    await wait(s, 2, false);
+    await shot(s, 'melt-tree');
+    await closeDialogs(s);
+    await tapEl(s, '.bar [data-action="howto"]', { record: false });
+    await wait(s, 2.5, false);
+    await shot(s, 'how-to-play');
+    await closeDialogs(s);
+    await tapEl(s, '.bar [data-action="archive"]', { record: false });
+    await wait(s, 1.5, false);
+    await shot(s, 'archive');
+    await s.browser.close();
+    }
+    if (!only || only === 'day') {
+
+    // noon, and the board on a phone
+    s = await open({ theme: 'day', query: '#play' });
+    await wait(s, 3, false);
+    await melt(s, { record: false, after: 1.6 });
+    await shot(s, 'light-theme');
+    await s.browser.close();
+    }
+    s = await open({ query: '#play', viewport: { width: 390, height: 844, deviceScaleFactor: 3, isMobile: true, hasTouch: true } });
+    await wait(s, 3, false);
+    await melt(s, { record: false, after: 1.6 });
+    await shot(s, 'mobile');
+    await s.browser.close();
+    return [];
   },
 };
 

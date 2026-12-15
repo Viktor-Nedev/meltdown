@@ -1,6 +1,6 @@
 # Devpost draft: Meltdown
 
-> A draft for the submission form. Edit it into your own voice, add the live link and screenshots.
+> The submission text. Screenshots are in `docs/screenshots/`, the trailer is at https://meltdown-ecru.vercel.app/trailer.mp4.
 
 **Tagline:** The daily word game where the word melts.
 
@@ -42,7 +42,7 @@ Every day three icicles hang from a glacier ledge: a small (5–6 letters), a me
   looping public-domain music track with its own volume slider. Two canvas effects carry the theme:
   every melted letter glows, slumps, runs into meltwater and drips its drop into the puddle, and
   pressing Play pours a sheet of liquid ice over the screen that drains away into the game. Progress lives in localStorage, there is no backend, and the code ships as a
-  ~60 KB gzipped bundle.
+  ~70 KB gzipped bundle.
 - **Design:** one world, the glacier cave, where every UI piece is an object in it. The thermometer
   is the mistake counter, the puddle is the score, a depth gauge is the goal, and a crack in the
   ledge is the hint.

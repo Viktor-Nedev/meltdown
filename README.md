@@ -1,13 +1,54 @@
+<div align="center">
+
 # Meltdown — the daily word that melts
 
-A daily word game made for **Meltdown Hacks 2026**. Three words hang from a glacier ledge as icicles.
-Melt them one letter at a time. Whatever is left must still be a real word, and letters never move.
+**[▶ Play it free in your browser](https://meltdown-ecru.vercel.app)** · **[🎬 Watch the trailer](https://meltdown-ecru.vercel.app/trailer.mp4)** · Made for **Meltdown Hacks 2026**
 
-**Play it: <https://meltdown-ecru.vercel.app>**
+[![Meltdown — watch the 60-second trailer](docs/media/trailer-poster.jpg)](https://meltdown-ecru.vercel.app/trailer.mp4)
+
+*Click the picture to watch the 60-second trailer. Every shot in it is real gameplay.*
+
+</div>
+
+A daily word game. Three words hang from a glacier ledge as icicles. Melt them one letter at a time.
+Whatever is left must still be a real word, and letters never move.
 
 ```
 STRING → STING → SING → SIN → IN → I
 ```
+
+No download, no sign-up, a new melt every midnight.
+
+## Screenshots
+
+| | |
+|:---:|:---:|
+| ![Title screen with today's forecast](docs/screenshots/title.png) | ![The board: melting BRAIN into RAIN](docs/screenshots/board.png) |
+| **The title screen**: today's forecast and three icicles | **The board**: melt a letter, keep a word |
+| ![Full melt result card](docs/screenshots/full-melt.png) | ![The melt tree of every route](docs/screenshots/melt-tree.png) |
+| **Full melt!** Your score against the best possible | **The melt tree**: every route, yours and the best one |
+| ![How to play](docs/screenshots/how-to-play.png) | ![Your statistics](docs/screenshots/stats.png) |
+| **How to play**, with a live demo | **Stats**: streaks, personal bests, how deep you melt |
+| ![The archive calendar](docs/screenshots/archive.png) | ![The light theme](docs/screenshots/light-theme.png) |
+| **The archive**: play any past day | **Day theme**: the same cave at noon |
+
+<p align="center">
+  <img src="docs/screenshots/mobile.png" alt="Meltdown on a phone" height="560" />
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/share-card.png" alt="The spoiler-free story share card" height="560" />
+  <br />
+  <em>Made for phones too, and a story-sized share card with no spoilers</em>
+</p>
+
+## Features
+
+- **One rule, real choices:** every melted letter becomes a drop worth *rarity × word length*, so the order you melt in matters.
+- **Refreeze:** once per icicle, pull a drop back out and freeze it in anywhere to open a deeper route.
+- **Heat:** misses warm the cave. At 100° the icicle collapses: **MELTDOWN!** The whole scene warms with you.
+- **The melt tree:** after each icicle, see every possible route, yours in amber and the best in blue.
+- **A daily loop:** Frosty Monday to Meltdown Sunday, streaks, stats, an archive calendar and an emoji or story-card share.
+- **Day & night themes**, music and effects with their own volume sliders, full keyboard play, and a phone layout.
+- **Tiny:** no backend, progress in `localStorage`, a ~70 KB gzipped bundle.
 
 ## How to play
 
@@ -101,6 +142,8 @@ tools/generate.py      puzzle generator + validator
 tests/engine.test.mjs  JS ↔ Python agreement on all 1200 puzzles
 docs/world-bible.md    the art direction
 trailer/               the 60-second launch trailer (Remotion, real captured gameplay) — see trailer/README.md
+public/trailer.mp4     the rendered trailer, served by the site at /trailer.mp4
+docs/screenshots/      README screenshots (retake: cd trailer && node capture/capture.mjs shots)
 ```
 
 ## Credits
@@ -110,3 +153,8 @@ Space Mono (SIL OFL). Animation: GSAP. Music: "Go to the Picnic" by Loyalty Frea
 (public domain, CC0, via the Free Music Archive). Trailer music: "Call to Adventure" by Kevin
 MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. Everything else, including the code, the scene
 and the sound effects, was made for this project.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Third-party word lists, fonts and music keep
+their own licenses, listed above.
