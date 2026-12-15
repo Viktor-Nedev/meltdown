@@ -1,6 +1,6 @@
 # Devpost draft: Meltdown
 
-> The submission text. Screenshots are in `docs/screenshots/`, the trailer is at https://meltdown-ecru.vercel.app/trailer.mp4.
+> The submission text. Screenshots are in `docs/screenshots/`, the trailer is on YouTube: https://youtu.be/R6EgPZbz3Rg (also served by the site at /trailer.mp4).
 
 **Tagline:** The daily word game where the word melts.
 

@@ -1,6 +1,6 @@
 # Meltdown — launch trailer
 
-A 60-second trailer for [Meltdown](https://meltdown-ecru.vercel.app), built in code with
+A 60-second trailer for [Meltdown](https://meltdown-ecru.vercel.app) ([watch it on YouTube](https://youtu.be/R6EgPZbz3Rg)), built in code with
 [Remotion](https://www.remotion.dev). Every shot of the game is real gameplay, recorded frame by frame
 from the actual build. Every sound effect is synthesized by `audio/make_sfx.py`.
 

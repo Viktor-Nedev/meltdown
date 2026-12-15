@@ -2,9 +2,9 @@
 
 # Meltdown — the daily word that melts
 
-**[▶ Play it free in your browser](https://meltdown-ecru.vercel.app)** · **[🎬 Watch the trailer](https://meltdown-ecru.vercel.app/trailer.mp4)** · Made for **Meltdown Hacks 2026**
+**[▶ Play it free in your browser](https://meltdown-ecru.vercel.app)** · **[🎬 Watch the trailer on YouTube](https://youtu.be/R6EgPZbz3Rg)** · Made for **Meltdown Hacks 2026**
 
-[![Meltdown — watch the 60-second trailer](docs/media/trailer-poster.jpg)](https://meltdown-ecru.vercel.app/trailer.mp4)
+[![Meltdown — watch the 60-second trailer](docs/media/trailer-poster.jpg)](https://youtu.be/R6EgPZbz3Rg)
 
 *Click the picture to watch the 60-second trailer. Every shot in it is real gameplay.*
 
